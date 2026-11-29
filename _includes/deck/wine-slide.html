@@ -23,6 +23,8 @@
                     its single topline slide.
     map_detail_tag  label for the detailed map
     qr        path under assets/tastings/, shown only if it exists
+    qr_label  optional caption under the QR (.qr-label, set in the deck's
+              CSS), e.g. "Scan for<br>soil info"; none when omitted
   The slide markup sits in one capture and is printed once or twice, so
   both slides of a wine can never differ except for the map.
 {% endcomment %}
@@ -80,6 +82,7 @@
       {% if qr_file %}
       <div class="wine-qr">
         <img src="{{ site.baseurl }}{{ qr_path }}" alt="QR code for {{ w.name }}, {{ w.producer }}" loading="lazy">
+        {% if note.qr_label %}<div class="qr-label">{{ note.qr_label }}</div>{% endif %}
       </div>
       {% endif %}
     </div>

@@ -6,25 +6,37 @@ title: "Sancerre & Pouilly-Fumé"
 # _includes/deck/wine-slide.html reads them from the data. Each wine gets
 # its topline appellation map (map); a detailed map (map_detail) adds a
 # second slide once its file exists. QR codes show once their files exist.
+# Detail maps: the soil and lieu-dit maps of each appellation, renamed
+# after the producers they serve (map_dagueneau.png for Pouilly-Fumé,
+# map_vacheron-bourgeois.png shared by the two Sancerre wines, which
+# both sit on it: Le Pavé is marked by name, Étienne Henri's
+# Saint-Satur hillsides lie in its silex zone).
+# QR codes: one per wine, the soil links given for this deck, captioned
+# "Scan for soil info". Soil rows only where the linked page states the
+# soil; see the source notes above the wine slides.
 wine_notes:
   - name: "Silex"
     map: "sancerre-pouilly-fume/map_pouilly_fume_aop.png"
     map_tag: "Pouilly-Fumé · AOP Area"
-    map_detail: "sancerre-pouilly-fume/map_pouilly_fume_vineyards.png"
-    map_detail_tag: "Pouilly-Fumé · Vineyards"
+    map_detail: "sancerre-pouilly-fume/map_dagueneau.png"
+    map_detail_tag: "Pouilly-Fumé · Soils"
     qr: "sancerre-pouilly-fume/qr_dagueneau.png"
+    qr_label: "Scan for<br>soil info"
   - name: "Le Pavé"
     map: "sancerre-pouilly-fume/map_sancerre_aop.png"
     map_tag: "Sancerre · AOP Area"
-    map_detail: "sancerre-pouilly-fume/map_sancerre_vineyards.png"
-    map_detail_tag: "Sancerre · Vineyards"
+    map_detail: "sancerre-pouilly-fume/map_vacheron-bourgeois.png"
+    map_detail_tag: "Sancerre · Soils"
     qr: "sancerre-pouilly-fume/qr_vacheron.png"
+    qr_label: "Scan for<br>soil info"
   - name: "Étienne Henri"
     map: "sancerre-pouilly-fume/map_sancerre_aop.png"
     map_tag: "Sancerre · AOP Area"
-    map_detail: "sancerre-pouilly-fume/map_sancerre_vineyards.png"
-    map_detail_tag: "Sancerre · Vineyards"
+    soil: "Clay and silex, Saint-Satur hillsides"
+    map_detail: "sancerre-pouilly-fume/map_vacheron-bourgeois.png"
+    map_detail_tag: "Sancerre · Soils"
     qr: "sancerre-pouilly-fume/qr_bourgeois.png"
+    qr_label: "Scan for<br>soil info"
 ---
 <style>
 
@@ -81,6 +93,43 @@ wine_notes:
   margin-top: 5px; max-width: 230px; line-height: 1.5;
 }
 
+/* ── GRAPE INTRO ────────────────────────────────────── */
+/* same classes and values as the grape intro of
+   _tastings/vouvray-montlouis.html (and muscadet.html,
+   savennieres-bonnezeaux.html) */
+.slide-intro {
+  background: var(--warm-white); color: var(--ink);
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 72px; cursor: pointer;
+}
+.intro-label {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 18px;
+}
+.intro-grapes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.intro-grape-primary {
+  font-size: 112px; font-weight: 300; color: var(--ink); letter-spacing: -.02em;
+}
+.intro-grape-secondary {
+  font-size: 40px; font-weight: 300; font-style: italic; color: var(--ink-mid);
+  margin-top: 14px; letter-spacing: -.01em;
+}
+
+.intro-vline { width: 1px; height: 38px; background: var(--rule); margin: 28px auto; }
+.intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 640px; }
+.ig-label {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 20px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 8px;
+}
+.ig-val { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.5; }
+.ig-val em { color: var(--green); font-style: italic; }
+
 /* ── MAP-ONLY SLIDE ─────────────────────────────────── */
 .slide-map {
   background: var(--warm-white);
@@ -112,6 +161,12 @@ wine_notes:
 /* QR block, same as saumur-champigny.html, shown once a QR file exists */
 .wine-qr { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .wine-qr img { width: 74px; height: 74px; object-fit: contain; display: block; }
+/* QR caption, same as _tastings/fiano-horizontal.html and muscadet.html */
+.qr-label {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 7px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-light);
+  text-align: center; line-height: 1.6;
+}
 </style>
 
 <!-- ─────────────────────────────────────────────────────────
@@ -143,7 +198,48 @@ wine_notes:
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     SLIDE 2 · LOIRE VALLEY MAP
+     SLIDE 2 · GRAPE INTRO
+     Same position, layout and classes as the grape intro of
+     _tastings/vouvray-montlouis.html (slide 2, after the cover, before
+     the Loire map), with its secondary line and its inline four-column
+     grid. All three wines are 100% Sauvignon Blanc (tastings.yml).
+     Vintages and their span are read from the data.
+     Sources (INAO product sheets, and the appellation's own site):
+       Pouilly-Fumé: https://www.inao.gouv.fr/produit/pouilly-fume-ou-blanc-fume-de-pouilly-21971
+         right bank of the Loire, Nièvre; planted with sauvignon blanc
+         only, called Blanc Fumé locally; soils silex, terres blanches
+         (marls), caillotes (limestone); pierre à fusil aroma, the smell
+         of two flints struck together.
+       Sancerre: https://www.inao.gouv.fr/node/1959/printable/pdf
+         left bank, Cher; two grapes, sauvignon blanc and pinot noir;
+         terres blanches, caillotes, silex; wines fruity on the
+         caillotes, more powerful on the terres blanches, floral on the
+         silex.
+       https://www.pouilly-fume.com/vignobles-terroirs/le-vignoble-de-pouilly/
+         Blanc Fumé, the recognised synonym of sauvignon blanc.
+       Étienne Henri on clay and silex, with strong ageing potential:
+         Famille Bourgeois, "Le vignoble" (text supplied for this deck).
+     Left out for lack of a primary figure: planted area by soil type.
+     ───────────────────────────────────────────────────────── -->
+{% assign sb_vintages = this_tasting.wines | map: "vintage" | sort %}
+{% assign sb_span = sb_vintages.last | minus: sb_vintages.first %}
+<div class="slide slide-intro">
+  <div class="intro-label">The Grape</div>
+  <div class="intro-grapes">
+    <div class="intro-grape-primary">Sauvignon Blanc</div>
+    <div class="intro-grape-secondary">Blanc Fumé in Pouilly, facing Sancerre across the Loire</div>
+  </div>
+  <div class="intro-vline"></div>
+  <div class="intro-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 880px;">
+    <div><div class="ig-label">Appellations</div><div class="ig-val"><em>Pouilly-Fumé</em><br>Right bank, its only grape<br><em>Sancerre</em><br>Left bank, with Pinot Noir</div></div>
+    <div><div class="ig-label">Soils</div><div class="ig-val">Silex<br>Caillottes<br>Terres blanches<br><em>in both appellations</em></div></div>
+    <div><div class="ig-label">Style</div><div class="ig-val"><em>Pierre à fusil</em> on silex<br>In Sancerre, fruit on caillottes,<br>power on terres blanches</div></div>
+    <div><div class="ig-label">The Lineup</div><div class="ig-val"><em>{{ sb_vintages.last }} to {{ sb_vintages.first }}</em><br>{{ sb_span }} years of Sauvignon<br>Étienne Henri, clay and silex,<br>made to age</div></div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDE 3 · LOIRE VALLEY MAP
      Image: assets/tastings/sancerre-pouilly-fume/map_loire.jpg
      Copied from assets/tastings/muscadet/ (identical file, left in
      place there). The wine slides carry their own appellation maps.
@@ -154,14 +250,23 @@ wine_notes:
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     SLIDES 3 TO 5 · THE THREE WINES, generated from tastings.yml
+     SLIDES 4 TO 9 · THE THREE WINES, generated from tastings.yml
      Order, names, producers, vintages, appellations and blends come
-     from the data; extras from wine_notes in the front matter.
-       3  Silex (Dagueneau)              Pouilly-Fumé AOP map
-       4  Le Pavé (Vacheron)             Sancerre AOP map
-       5  Étienne Henri (Bourgeois)      Sancerre AOP map
-     A detailed map named in wine_notes adds a second slide after each
-     wine once the file is uploaded.
+     from the data; extras from wine_notes in the front matter. Each
+     wine has two slides, the AOP map then its detailed soil map, with
+     the same panel and counter (01 / 03 to 03 / 03):
+       4, 5  Silex (Dagueneau)          Pouilly-Fumé AOP, map_dagueneau.png
+       6, 7  Le Pavé (Vacheron)         Sancerre AOP, map_vacheron-bourgeois.png
+       8, 9  Étienne Henri (Bourgeois)  Sancerre AOP, map_vacheron-bourgeois.png
+     Soil rows and QR sources:
+       Silex: QR https://fr.wikipedia.org/wiki/Didier_Dagueneau. The page
+         names the family estate at Saint-Andelain but states no soil, so
+         no Soil row.
+       Le Pavé: QR https://fr.millesima.ch/domaine-vacheron-le-pave-2017.html.
+         The page asks for a login and shows no soil text, so no Soil row.
+       Étienne Henri: QR https://famillebourgeois-sancerre.com/en. Soil row
+         from the estate's "Le vignoble" text: among its oldest vines, on
+         the Saint-Satur hillsides, on clay and silex (argile et silex).
      ───────────────────────────────────────────────────────── -->
 {% for wine in this_tasting.wines %}
 {% include deck/wine-slide.html wine=wine index=forloop.index total=forloop.length %}
