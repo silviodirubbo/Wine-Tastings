@@ -11,8 +11,8 @@ title: "Sancerre & Pouilly-Fumé"
 # map_vacheron-bourgeois.png shared by the two Sancerre wines, which
 # both sit on it: Le Pavé is marked by name, Étienne Henri's
 # Saint-Satur hillsides lie in its silex zone).
-# QR codes: one per wine, the soil links given for this deck, captioned
-# "Scan for soil info". Soil rows only where the linked page states the
+# QR codes: one per wine, the soil links given for this deck, no
+# caption. Soil rows only where the linked page states the
 # soil; see the source notes above the wine slides.
 wine_notes:
   - name: "Silex"
@@ -21,14 +21,12 @@ wine_notes:
     map_detail: "sancerre-pouilly-fume/map_dagueneau.png"
     map_detail_tag: "Pouilly-Fumé · Soils"
     qr: "sancerre-pouilly-fume/qr_dagueneau.png"
-    qr_label: "Scan for<br>soil info"
   - name: "Le Pavé"
     map: "sancerre-pouilly-fume/map_sancerre_aop.png"
     map_tag: "Sancerre · AOP Area"
     map_detail: "sancerre-pouilly-fume/map_vacheron-bourgeois.png"
     map_detail_tag: "Sancerre · Soils"
     qr: "sancerre-pouilly-fume/qr_vacheron.png"
-    qr_label: "Scan for<br>soil info"
   - name: "Étienne Henri"
     map: "sancerre-pouilly-fume/map_sancerre_aop.png"
     map_tag: "Sancerre · AOP Area"
@@ -36,7 +34,6 @@ wine_notes:
     map_detail: "sancerre-pouilly-fume/map_vacheron-bourgeois.png"
     map_detail_tag: "Sancerre · Soils"
     qr: "sancerre-pouilly-fume/qr_bourgeois.png"
-    qr_label: "Scan for<br>soil info"
 ---
 <style>
 
@@ -161,12 +158,6 @@ wine_notes:
 /* QR block, same as saumur-champigny.html, shown once a QR file exists */
 .wine-qr { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .wine-qr img { width: 74px; height: 74px; object-fit: contain; display: block; }
-/* QR caption, same as _tastings/fiano-horizontal.html and muscadet.html */
-.qr-label {
-  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 7px;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-light);
-  text-align: center; line-height: 1.6;
-}
 </style>
 
 <!-- ─────────────────────────────────────────────────────────
