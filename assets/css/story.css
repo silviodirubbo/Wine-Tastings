@@ -502,6 +502,15 @@
    cta_hide_when_full): the glass line's bottom margin, so it does not
    touch the bar. */
 .story-note__last { margin-bottom: 56px; }
+/* art: an inline SVG between the body and the tasting block (story-34,
+   the silex stone), centred in the open space and capped in height so
+   the footer keeps its place at the bottom of the safe area. */
+.story-note__art {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  margin: 24px 0;
+}
+.story-note__art svg { height: 100%; max-height: 560px; width: auto; display: block; }
 /* hero: the hook at the deck covers' title size (104px), for a teaser
    whose headline carries the slide. */
 .story__inner--note-hero .story-hook { font-size: 104px; line-height: 1.05; margin-bottom: 56px; }

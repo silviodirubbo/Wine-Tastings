@@ -22,6 +22,10 @@
   same mechanism as recap.html), cta_hide_when_full (needs show_places:
   the cta is left out while the tasting reads "Fully booked", since
   there is nothing to sign up for).
+  art (true renders the page's body, e.g. an inline SVG pulled in with
+  include_relative, in the open space between the body and the
+  tasting block, as the slide's visual hook), hide_venue (the When row
+  shows the date and city only, leaving out the tasting's location).
   Wine count: the token {wines} in hook, hook_em or body is replaced by
   the tasting's number of wines in words ("five"), {Wines} by the same
   word capitalised, so the count is always read from the data.
@@ -45,13 +49,14 @@
     <h1 class="story-title story-hook">{{ note_hook }}<span class="story-hook__em">{{ note_hook_em }}</span></h1>
     {% if page.plain %}{% assign note_text = "story-note__plain" %}{% else %}{% assign note_text = "story-italic" %}{% endif %}
     <p class="{{ note_text }} story-note__body">{{ note_body }}</p>
+    {% if page.art %}<div class="story-note__art" aria-hidden="true">{{ content }}</div>{% endif %}
     <div class="story-note__foot">
       <hr class="story-rule story-note__rule">
       {% if page.chapter_tag and chapter %}<div class="story-upcoming__tag story-note__tag">{{ chapter.title }}</div>{% endif %}
       <dl class="story-facts story-note__facts{% if page.show_places != true and page.glass == nil and page.cta == nil %} story-note__last{% endif %}">
         <dt>Tasting</dt><dd>{{ tasting.title }}</dd>
         {% if chapter and page.chapter_tag != true %}<dt>Chapter</dt><dd>{{ chapter.title }}</dd>{% endif %}
-        <dt>When</dt><dd>{{ tasting.date | date: "%a %-d %b" }}, {{ tasting.location }}{% if page.city %}, {{ page.city }}{% endif %}</dd>
+        <dt>When</dt><dd>{{ tasting.date | date: "%a %-d %b" }}{% unless page.hide_venue %}, {{ tasting.location }}{% endunless %}{% if page.city %}, {{ page.city }}{% endif %}</dd>
       </dl>
       {% assign note_full = false %}
       {% if page.show_places %}

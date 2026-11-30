@@ -1,0 +1,73 @@
+<svg class="silex-stone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 640" role="img" aria-label="A flint stone">
+  <!-- Silex (flint) nodule, drawn for the Cellar stories. Original
+       drawing: a tall irregular nodule, knapped on its face into
+       conchoidal facets, with the chalky cortex left thick along the
+       left and base and worn thin on the right. Flat fills and hairline
+       strokes only, Cellar palette: off-white cortex (#F7F5F0), facets in
+       ink (#1A1814), ink-mid (#4A4640) and ink-light (#8A8480), hairlines
+       in warm white (#FDFCFA) and ink-light. Sized by its viewBox. -->
+  <defs>
+    <clipPath id="silex-ripple-a"><path d="M230 120 L294 146 L262 214 L214 236 L196 160 Z"/></clipPath>
+    <clipPath id="silex-ripple-b"><path d="M352 332 L300 370 L236 380 L250 300 L290 268 L366 268 Z"/></clipPath>
+    <clipPath id="silex-ripple-c"><path d="M374 402 L354 484 L270 520 L210 470 L300 440 Z"/></clipPath>
+  </defs>
+  <!-- cortex -->
+  <path d="M205 18 Q236 40 262 70 L300 142 Q330 164 352 196 L372 268 Q364 300 356 330 L380 402 Q374 446 362 486 L318 560 Q286 594 246 612 L168 622 Q132 610 104 588 L62 520 Q52 480 48 438 L30 362 Q38 324 52 290 L40 226 Q60 190 86 160 L122 96 Q142 68 164 46 Z"
+        fill="#F7F5F0" stroke="#8A8480" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- cortex specks -->
+  <g fill="#8A8480">
+    <circle cx="62" cy="300" r="2.2"/><circle cx="50" cy="404" r="1.8"/><circle cx="74" cy="470" r="1.4"/>
+    <circle cx="88" cy="552" r="2"/><circle cx="140" cy="600" r="1.6"/><circle cx="196" cy="606" r="1.4"/>
+    <circle cx="58" cy="228" r="1.6"/><circle cx="104" cy="140" r="1.8"/><circle cx="150" cy="70" r="1.4"/>
+  </g>
+  <!-- knapped face: facets meet at hairlines -->
+  <g stroke="#FDFCFA" stroke-width="0.8" stroke-linejoin="round" stroke-opacity="0.5">
+    <path d="M206 30 L258 78 L230 120 L178 70 Z" fill="#8A8480"/>
+    <path d="M178 70 L230 120 L196 160 L144 116 Z" fill="#1A1814"/>
+    <path d="M258 78 L296 146 L262 214 L230 120 Z" fill="#4A4640"/>
+    <path d="M230 120 L262 214 L214 236 L196 160 Z" fill="#8A8480"/>
+    <path d="M144 116 L196 160 L150 226 L76 236 L112 178 Z" fill="#4A4640"/>
+    <path d="M196 160 L214 236 L150 226 Z" fill="#1A1814"/>
+    <path d="M296 146 L346 200 L366 268 L290 268 L262 214 Z" fill="#1A1814"/>
+    <path d="M262 214 L290 268 L250 300 L214 236 Z" fill="#4A4640"/>
+    <path d="M76 236 L150 226 L120 350 L84 294 Z" fill="#8A8480"/>
+    <path d="M150 226 L214 236 L250 300 L170 320 Z" fill="#1A1814"/>
+    <path d="M366 268 L350 330 L300 370 L290 268 Z" fill="#8A8480"/>
+    <path d="M290 268 L300 370 L236 380 L250 300 Z" fill="#1A1814"/>
+    <path d="M250 300 L236 380 L160 410 L170 320 Z" fill="#8A8480"/>
+    <path d="M84 294 L120 350 L66 362 Z" fill="#4A4640"/>
+    <path d="M66 362 L120 350 L160 410 L82 430 Z" fill="#1A1814"/>
+    <path d="M170 320 L160 410 L120 350 Z" fill="#4A4640"/>
+    <path d="M150 226 L170 320 L120 350 Z" fill="#8A8480"/>
+    <path d="M350 330 L374 402 L300 440 L300 370 Z" fill="#4A4640"/>
+    <path d="M300 370 L300 440 L210 470 L236 380 Z" fill="#8A8480"/>
+    <path d="M236 380 L210 470 L140 480 L160 410 Z" fill="#4A4640"/>
+    <path d="M82 430 L160 410 L140 480 L94 500 Z" fill="#8A8480"/>
+    <path d="M374 402 L354 484 L270 520 L300 440 Z" fill="#1A1814"/>
+    <path d="M300 440 L270 520 L200 540 L210 470 Z" fill="#4A4640"/>
+    <path d="M210 470 L200 540 L140 480 Z" fill="#1A1814"/>
+    <path d="M94 500 L140 480 L200 540 L176 586 L126 556 Z" fill="#4A4640"/>
+    <path d="M354 484 L312 556 L236 580 L200 540 L270 520 Z" fill="#8A8480"/>
+    <path d="M200 540 L236 580 L176 586 Z" fill="#1A1814"/>
+  </g>
+  <!-- rim of the knapped face against the cortex -->
+  <path d="M206 30 L258 78 L296 146 L346 200 L366 268 L350 330 L374 402 L354 484 L312 556 L236 580 L176 586 L126 556 L94 500 L82 430 L66 362 L84 294 L76 236 L112 178 L144 116 L178 70 Z"
+        fill="none" stroke="#8A8480" stroke-width="1" stroke-linejoin="round"/>
+  <!-- conchoidal ripples, spreading from three strike points -->
+  <g fill="none" stroke-width="0.9" stroke-linecap="round">
+    <g clip-path="url(#silex-ripple-a)" stroke="#4A4640">
+      <path d="M212 150 Q236 168 258 150"/>
+      <path d="M204 176 Q238 204 274 172"/>
+      <path d="M200 204 Q240 240 286 198"/>
+    </g>
+    <g clip-path="url(#silex-ripple-b)" stroke="#8A8480">
+      <path d="M262 320 Q300 312 316 286"/>
+      <path d="M252 348 Q312 340 340 296"/>
+      <path d="M246 374 Q326 368 360 312"/>
+    </g>
+    <g clip-path="url(#silex-ripple-c)" stroke="#8A8480">
+      <path d="M262 470 Q306 462 332 440"/>
+      <path d="M244 492 Q316 488 352 454"/>
+    </g>
+  </g>
+</svg>
