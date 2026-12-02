@@ -12,16 +12,23 @@ title: "Sancerre & Pouilly-Fumé"
 # both sit on it: Le Pavé is marked by name, Étienne Henri's
 # Saint-Satur hillsides lie in its silex zone).
 # QR codes: one per wine, the soil links given for this deck, no
-# caption. Soil rows only where the linked page states the
-# soil; see the source notes above the wine slides.
+# caption. Soil (one word), Lieu-Dit and Élevage rows only where a
+# source read for this deck states them; sources and the values left
+# out are in the notes above the wine slides.
 wine_notes:
   - name: "Silex"
     map: "sancerre-pouilly-fume/map_pouilly_fume_aop.png"
     map_tag: "Pouilly-Fumé · AOP Area"
+    soil: "Silex"
     map_detail: "sancerre-pouilly-fume/map_dagueneau.png"
     map_detail_tag: "Pouilly-Fumé · Soils"
     qr: "sancerre-pouilly-fume/qr_dagueneau.png"
   - name: "Le Pavé"
+    lieu_dit: "Le Pavé"
+    soil: "Marl"
+    rows:
+      - label: "Élevage"
+        value: "One year in large wooden vats, unfiltered"
     map: "sancerre-pouilly-fume/map_sancerre_aop.png"
     map_tag: "Sancerre · AOP Area"
     map_detail: "sancerre-pouilly-fume/map_vacheron-bourgeois.png"
@@ -30,7 +37,10 @@ wine_notes:
   - name: "Étienne Henri"
     map: "sancerre-pouilly-fume/map_sancerre_aop.png"
     map_tag: "Sancerre · AOP Area"
-    soil: "Clay and silex, Saint-Satur hillsides"
+    soil: "Silex"
+    rows:
+      - label: "Élevage"
+        value: "Oak barrels"
     map_detail: "sancerre-pouilly-fume/map_vacheron-bourgeois.png"
     map_detail_tag: "Sancerre · Soils"
     qr: "sancerre-pouilly-fume/qr_bourgeois.png"
@@ -275,15 +285,45 @@ wine_notes:
        5, 6  Silex (Dagueneau)          Pouilly-Fumé AOP, map_dagueneau.png
        7, 8  Le Pavé (Vacheron)         Sancerre AOP, map_vacheron-bourgeois.png
        9, 10 Étienne Henri (Bourgeois)  Sancerre AOP, map_vacheron-bourgeois.png
-     Soil rows and QR sources:
-       Silex: QR https://fr.wikipedia.org/wiki/Didier_Dagueneau. The page
-         names the family estate at Saint-Andelain but states no soil, so
-         no Soil row.
-       Le Pavé: QR https://fr.millesima.ch/domaine-vacheron-le-pave-2017.html.
-         The page asks for a login and shows no soil text, so no Soil row.
-       Étienne Henri: QR https://famillebourgeois-sancerre.com/en. Soil row
-         from the estate's "Le vignoble" text: among its oldest vines, on
-         the Saint-Satur hillsides, on clay and silex (argile et silex).
+     QR codes: Silex https://fr.wikipedia.org/wiki/Didier_Dagueneau,
+       Le Pavé https://fr.millesima.ch/domaine-vacheron-le-pave-2017.html,
+       Étienne Henri https://famillebourgeois-sancerre.com/en.
+     Soil (one word on the slide), Lieu-Dit and Élevage, from sources read
+     for this deck. No row where no source states the value.
+       Silex 2023
+         Soil: Silex. "'Silex' means flint, and this soil type is mostly
+           found around St-Andelain, where the Dagueneaus are based. The
+           flint is mixed with clay" (Decanter, Wine Legend: Silex 2002,
+           https://www.decanter.com/learn/wine-legend-didier-dagueneau-silex-pouilly-fume-2002-441382/).
+         No Lieu-Dit row: no source read names the parcels.
+         No Élevage row: the only élevage read is for 2002 (half the must
+           in new 500 L and 600 L oak, about 25% new by 2002, same page),
+           and the page says the share of new wood fell over the years.
+       Le Pavé 2017
+         Soil: Marl. "An east-facing, five acre vineyard, planted by the
+           family in 1990, on marl (limestone-clay) soils" (North
+           Berkeley Imports sheet, vintage not stated,
+           https://www.northberkeleyimports.com/wordpress/wp-content/uploads/2015/12/VACHERON_pave1.pdf).
+           The soil map of slide 8 marks Le Pavé inside its silex zone;
+           the map's source is not known, so the sheet is followed.
+         Lieu-Dit: Le Pavé, named on the soil map of slide 8, east of
+           Sancerre. Commune not shown on the slide: the map draws no
+           commune boundaries.
+         Élevage: "Fermented on indigenous yeasts in large, upright
+           wooden fermentation tanks (from 25-36HL). Racked, then aged
+           for one year in same wooden tank. Unfiltered." (same sheet).
+       Étienne Henri 2013
+         Soil: Silex. Famille Bourgeois, vineyard text supplied for this
+           deck: oldest vines, Saint-Satur hillsides, clay and silex
+           (argile et silex). Not found on the estate's current site.
+         No Lieu-Dit row: Saint-Satur is a commune, and no parcel is named.
+         Élevage: Oak barrels. "Made in exceptional years, this wine is
+           aged in oak" (Wine Enthusiast, 2015 vintage,
+           https://www.wineenthusiast.com/buying-guide/shelf-talkers/wide/henri-bourgeois-2015-cuvee-etienne-henri-sancerre);
+           "Burgundy style, 100% in new oak with battonage, started in
+           1984" (Wine Anorak, 2014 vintage,
+           https://wineanorak.com/henri_bourgeois.htm). No 2013 sheet
+           read, so new-oak share and duration are left out.
      ───────────────────────────────────────────────────────── -->
 {% for wine in this_tasting.wines %}
 {% include deck/wine-slide.html wine=wine index=forloop.index total=forloop.length %}
