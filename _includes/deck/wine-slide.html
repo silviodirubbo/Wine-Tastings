@@ -23,6 +23,10 @@
                     its single topline slide.
     map_detail_tag  label for the detailed map
     qr        path under assets/tastings/, shown only if it exists
+  Each field row also carries a class naming its field (w-meta--vintage,
+  --blend, --style, --lieu-dit, --soil, and for rows the slugified label,
+  e.g. w-meta--elevage), so a deck can lay the fields out in its own
+  <style> without changing the other decks.
   The slide markup sits in one capture and is printed once or twice, so
   both slides of a wine can never differ except for the map.
 {% endcomment %}
@@ -70,12 +74,12 @@
       <div class="info-text">
         <div class="w-name">{{ w.name }}</div>
         <div class="w-producer">{{ w.producer }}</div>
-        <div class="w-meta"><span class="w-ml">Vintage</span><span class="w-mv">{{ w.vintage }}</span></div>
-        <div class="w-meta"><span class="w-ml">Blend</span><span class="w-mv">{{ w.blend }}</span></div>
-        {% if style %}<div class="w-meta"><span class="w-ml">Style</span><span class="w-mv">{{ style }}</span></div>{% endif %}
-        {% if note.lieu_dit %}<div class="w-meta"><span class="w-ml">Lieu-Dit</span><span class="w-mv">{{ note.lieu_dit }}</span></div>{% endif %}
-        {% if note.soil %}<div class="w-meta"><span class="w-ml">Soil</span><span class="w-mv">{{ note.soil }}</span></div>{% endif %}
-        {% for r in note.rows %}<div class="w-meta"><span class="w-ml">{{ r.label }}</span><span class="w-mv">{{ r.value }}</span></div>{% endfor %}
+        <div class="w-meta w-meta--vintage"><span class="w-ml">Vintage</span><span class="w-mv">{{ w.vintage }}</span></div>
+        <div class="w-meta w-meta--blend"><span class="w-ml">Blend</span><span class="w-mv">{{ w.blend }}</span></div>
+        {% if style %}<div class="w-meta w-meta--style"><span class="w-ml">Style</span><span class="w-mv">{{ style }}</span></div>{% endif %}
+        {% if note.lieu_dit %}<div class="w-meta w-meta--lieu-dit"><span class="w-ml">Lieu-Dit</span><span class="w-mv">{{ note.lieu_dit }}</span></div>{% endif %}
+        {% if note.soil %}<div class="w-meta w-meta--soil"><span class="w-ml">Soil</span><span class="w-mv">{{ note.soil }}</span></div>{% endif %}
+        {% for r in note.rows %}<div class="w-meta w-meta--{{ r.label | slugify: "latin" }}"><span class="w-ml">{{ r.label }}</span><span class="w-mv">{{ r.value }}</span></div>{% endfor %}
       </div>
       {% if qr_file %}
       <div class="wine-qr">
