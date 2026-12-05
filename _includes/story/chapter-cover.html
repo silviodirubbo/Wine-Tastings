@@ -5,15 +5,44 @@
   intro, closing.
   story_bg: loire is the Loire chapter's colour (#5B6670), used in place
   of green for that chapter's green/light alternation.
+  Optional, for a chapter-closing cover set on a painting (all off by
+  default, so the existing covers render as before):
+    cover_image     full-bleed image filling the story at full strength
+                    (unlike the faded texture_image of recap.html)
+    cover_position  CSS object-position for its crop, e.g. "44% 50%"
+    cover_overlay   opacity of a flat ink (#1A1814) layer over the whole
+                    image, e.g. 0.2; leave out for none
+    eyebrow         replaces the chapter's story label as the eyebrow
+    hide_list       true leaves out the chapter's tasting list
+    credit          small mono line at the foot (painter, title, year)
+  With cover_image, the eyebrow, title, intro, rule, closing and credit
+  sit together on a flat ink panel at the foot (.story-cover-panel), so
+  the painting stays clear above it. title and intro are each optional.
 {% endcomment %}
 {% assign items = site.data.tastings | where: "chapter", page.chapter_slug | sort: "chapter_order" %}
 {% assign chapter = site.chapters | where: "slug", page.chapter_slug | first %}
+{% assign cover_eyebrow = page.eyebrow | default: chapter.story_label | upcase %}
 <div class="story story--{{ page.story_bg }}">
+  {% if page.cover_image %}
+    <img class="story-cover-image" src="{{ page.cover_image | relative_url }}" alt=""{% if page.cover_position %} style="object-position: {{ page.cover_position }};"{% endif %}>
+    {% if page.cover_overlay %}<div class="story-cover-overlay" style="opacity: {{ page.cover_overlay }};" aria-hidden="true"></div>{% endif %}
+  {% endif %}
   <div class="story__inner">
     {% include story/dots.html chapter=page.chapter_slug %}
-    <p class="story-eyebrow">{{ chapter.story_label | upcase }}</p>
+    {% if page.cover_image %}
+    <div class="story-cover-panel">
+      <p class="story-eyebrow">{{ cover_eyebrow }}</p>
+      {% if page.title %}<h1 class="story-title story-title--statement">{{ page.title }}</h1>{% endif %}
+      {% if page.intro %}<p class="story-italic" style="margin-bottom: 44px;">{{ page.intro }}</p>{% endif %}
+      <hr class="story-rule" style="margin-top: 8px; margin-bottom: 32px;">
+      <p class="story-italic" style="font-size: 38px;">{{ page.closing }}</p>
+      {% if page.credit %}<p class="story-cover-credit">{{ page.credit }}</p>{% endif %}
+    </div>
+    {% else %}
+    <p class="story-eyebrow">{{ cover_eyebrow }}</p>
     <h1 class="story-title">{{ page.title }}</h1>
     <p class="story-italic" style="margin-bottom: 44px;">{{ page.intro }}</p>
+    {% unless page.hide_list %}
     <div class="story-list">
       {% for t in items %}
         <div class="story-list__row">
@@ -27,7 +56,9 @@
         </div>
       {% endfor %}
     </div>
+    {% endunless %}
     <hr class="story-rule" style="margin-top: 8px;">
     <p class="story-italic" style="font-size: 38px;">{{ page.closing }}</p>
+    {% endif %}
   </div>
 </div>

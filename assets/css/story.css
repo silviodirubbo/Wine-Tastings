@@ -514,3 +514,37 @@
 /* hero: the hook at the deck covers' title size (104px), for a teaser
    whose headline carries the slide. */
 .story__inner--note-hero .story-hook { font-size: 104px; line-height: 1.05; margin-bottom: 56px; }
+
+/* ── Chapter cover on a painting (chapter-cover.html with cover_image) ──
+   The painting fills the story at full strength, cropped with
+   object-position from the page. An optional flat ink layer at a fixed
+   opacity sits over it, and the text sits on a flat ink panel bled to
+   the story's edges at the foot, so the painting above stays clear.
+   Flat colour only: no gradient, no shadow. */
+.story-cover-image {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block;
+}
+.story-cover-overlay {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--ink);
+  pointer-events: none;
+}
+.story-cover-panel {
+  flex: 0 0 auto;
+  margin: auto -104px -100px;
+  padding: 72px 104px 110px;
+  background: rgba(26,24,20,0.86);
+}
+.story-title--statement { font-size: 58px; line-height: 1.22; margin-bottom: 40px; }
+.story-cover-credit {
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(253,252,250,0.6);
+  margin-top: 36px;
+}
