@@ -1,0 +1,31 @@
+{% comment %}
+  Chapter close: the last story of a chapter, built around a painting
+  shown whole, like a plate in a catalogue. Dots, eyebrow, the plate with
+  its credit, a short text, closing line.
+  Page front matter: chapter_slug, story_bg (offwhite), eyebrow, plate,
+  credit, body, closing.
+    plate   an image under assets/tastings/ (e.g.
+            "sancerre-pouilly-fume/cover.jpg"). Its size comes from
+            _data/image_sizes.yml: the native width divided by 3, the
+            render's device scale, so the painting is drawn pixel for
+            pixel and never upscaled, capped at the 872px text column.
+    credit  gallery label under the plate (painter · title · year)
+    body    the text under the plate, in the body style; <em> names
+            take the accent colour
+{% endcomment %}
+{% assign plate_px = site.data.image_sizes[page.plate] %}
+{% assign plate_w = plate_px[0] | divided_by: 3 | at_most: 872 %}
+{% assign plate_h = plate_w | times: plate_px[1] | divided_by: plate_px[0] %}
+<div class="story story--{{ page.story_bg }}">
+  <div class="story__inner story__inner--plate">
+    {% include story/dots.html chapter=page.chapter_slug %}
+    <p class="story-eyebrow">{{ page.eyebrow }}</p>
+    <figure class="story-plate">
+      <img class="story-plate__image" src="{{ '/assets/tastings/' | append: page.plate | relative_url }}" width="{{ plate_w }}" height="{{ plate_h }}" alt="{{ page.credit }}">
+      <figcaption class="story-plate__credit">{{ page.credit }}</figcaption>
+    </figure>
+    <p class="story-body story-plate__text">{{ page.body }}</p>
+    <hr class="story-rule" style="margin-top: 8px;">
+    <p class="story-italic" style="font-size: 38px;">{{ page.closing }}</p>
+  </div>
+</div>
