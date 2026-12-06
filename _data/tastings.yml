@@ -1124,20 +1124,17 @@
   location: "Krieg 13"
   region: "Worldwide"
   description:
-    - "10 places, 7 wines"
-    - "Format: the wines are brought by the guests"
-    - "First 7 to sign up provide one bottle: bring it (send me wine details and price in advance) or ask me to choose it for you"
-    - "Bringers present their wine on their own slide"
-    - "Last 3 to sign up: nothing to prepare"
-    - "Any wine style. Indicative price CHF 40 to 100, no need to reach the top"
-    - "Food managed by me, indicatively CHF 20 per person"
-    - "Bottles and food are pooled, total split evenly across the 10 guests"
+    - "12 guests, 9 wines"
+    - "Format: each bottle is brought and presented by its guest or guests"
+    - "Blind: you only know your own wine"
+    - "One food item per wine, prepared by me"
+    - "Bottles and food are pooled, total split equally across the 12 guests"
   tags: []
   chapter: grape-studies
   chapter_order: 6
   status: upcoming
-  capacity: 10
-  slides: true
+  capacity: 12
+  slides: false
   wines:
     - name: "Wine 1"
       producer: "To be announced"
@@ -1188,6 +1185,22 @@
       country:
       region:
     - name: "Wine 7"
+      producer: "To be announced"
+      vintage:
+      appellation: "To be announced"
+      blend:
+      colour:
+      country:
+      region:
+    - name: "Wine 8"
+      producer: "To be announced"
+      vintage:
+      appellation: "To be announced"
+      blend:
+      colour:
+      country:
+      region:
+    - name: "Wine 9"
       producer: "To be announced"
       vintage:
       appellation: "To be announced"

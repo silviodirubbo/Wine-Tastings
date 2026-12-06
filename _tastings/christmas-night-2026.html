@@ -1,6 +1,10 @@
 ---
 layout: presentation
 title: "Christmas Night 2026"
+# Blind deck. This version holds only what may be public before the
+# evening: the cover, the format of the night and the order of service
+# (numbers and presenters). Nothing here names a wine, producer,
+# appellation, grape or style.
 ---
 <style>
 
@@ -51,7 +55,7 @@ title: "Christmas Night 2026"
   margin-top: 5px; max-width: 230px; line-height: 1.5;
 }
 
-/* ── FORMAT INTRO ───────────────────────────────────── */
+/* ── FORMAT AND ORDER SLIDES ─────────────────────────── */
 .slide-intro {
   background: var(--warm-white); color: var(--ink);
   flex-direction: column; align-items: center; justify-content: center;
@@ -85,21 +89,30 @@ title: "Christmas Night 2026"
 .ig-val { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.5; }
 .ig-val em { color: var(--green); font-style: italic; }
 
-/* ── WINE SLIDE ─────────────────────────────────────── */
-
-.w-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-
-/* new for this deck: each guest presents the bottle they bring, so every
-   wine slide names its bringer under the panel rule */
-.w-brought { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
-.w-brought-label {
-  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-light);
+/* format slide: a plain list of the rules of the night */
+.fmt-list { list-style: none; max-width: 760px; margin-top: 6px; text-align: left; }
+.fmt-list li {
+  font-size: 25px; font-weight: 300; color: var(--ink-mid); line-height: 1.35;
+  padding: 9px 0 9px 34px; border-bottom: 1px solid var(--rule); position: relative;
 }
-.w-brought-name {
-  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 9px;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--green);
+.fmt-list li:last-child { border-bottom: 0; }
+.fmt-list li::before {
+  content: ''; position: absolute; left: 6px; top: 24px;
+  width: 12px; height: 1px; background: var(--gold);
 }
+.fmt-list em { color: var(--green); font-style: italic; }
+
+/* order slide: number and presenter(s) only */
+.order-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  column-gap: 56px; row-gap: 26px; margin-top: 10px;
+}
+.order-item { display: flex; align-items: baseline; gap: 16px; text-align: left; min-width: 220px; }
+.order-num {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 20px;
+  letter-spacing: .12em; color: var(--gold);
+}
+.order-who { font-size: 30px; font-weight: 300; color: var(--ink); line-height: 1.15; }
 
 </style>
 
@@ -112,8 +125,6 @@ title: "Christmas Night 2026"
      Title, date and museum checked against
      https://en.wikipedia.org/wiki/Recanati_Annunciation (c. 1534;
      other sources range from 1533 to 1535).
-     Structure from gsm-across-regions.html (the most recent Grape
-     Studies deck).
      ───────────────────────────────────────────────────────── -->
 {% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <div class="slide slide-cover active">
@@ -122,251 +133,47 @@ title: "Christmas Night 2026"
     <h1 class="cover-title">Christmas Night</h1>
     <div class="cover-subtitle">2026</div>
     <div class="cover-rule"></div>
-    <div class="cover-meta">Seven wines · Ten guests · One night</div>
-    <div class="cover-meta-gold">Brought and presented by the guests</div>
+    <div class="cover-meta">Nine wines · Twelve guests · One night</div>
+    <div class="cover-meta-gold">Blind · Brought and presented by the guests</div>
   </div>
   <div class="cover-credit">
-    <div class="cover-credit-title">Recanati Annunciation</div>
+    <div class="cover-credit-title">The Annunciation</div>
     <div class="cover-credit-artist">Lorenzo Lotto, c. 1534</div>
     <div class="cover-credit-note">Museo Civico Villa Colloredo Mels, Recanati.</div>
   </div>
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     SLIDE 2 · FORMAT INTRO
-     No images needed. Same layout as the donor's grape trio intro,
-     framing the format instead of a grape: seven bottles brought by
-     seven of the ten guests, each presented by its bringer.
+     SLIDE 2 · FORMAT OF THE NIGHT
+     Plain and factual, no images.
      ───────────────────────────────────────────────────────── -->
 <div class="slide slide-intro">
   <div class="intro-label">The Format</div>
-  <div class="intro-grapes">
-    <div class="intro-grape-primary">Seven Wines</div>
-    <div class="intro-grape-secondary">Brought by the guests</div>
-  </div>
-  <div class="intro-vline"></div>
-  <div class="intro-grid">
-    <div><div class="ig-label">Table</div><div class="ig-val">10 guests<br>7 bottles</div></div>
-    <div><div class="ig-label">Style</div><div class="ig-val"><em>No restrictions</em></div></div>
-    <div><div class="ig-label">Order</div><div class="ig-val">Each bringer<br>presents their wine</div></div>
-  </div>
+  <ul class="fmt-list">
+    <li>12 guests, 9 wines</li>
+    <li>Each bottle is brought and presented by its guest or guests</li>
+    <li><em>Blind:</em> you only know your own wine</li>
+    <li>One food item per wine, prepared by Silvio</li>
+    <li>Costs are pooled and split equally</li>
+    <li>Served in the order of the next slide</li>
+  </ul>
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     SLIDE 3 · WINE 1 · PLACEHOLDER
-     Presented by the guest who brings it. Producer, region, grape,
-     vintage and notes to be filled in once the bottle is known.
-     No map, bottle image or QR code yet.
+     SLIDE 3 · ORDER OF SERVICE
+     Number and presenter(s) only: no wine, no style, no food.
      ───────────────────────────────────────────────────────── -->
-<div class="slide slide-wine">
-  <div class="wine-map">
-    <div class="map-tag">Map to be added</div>
-  </div>
-  <div class="wine-panel">
-    <div class="panel-head">
-      <div class="w-counter">01 / 07</div>
-      <div class="w-appellation">Appellation to be announced</div>
-      <div class="w-hrule"></div>
-      <div class="w-brought"><span class="w-brought-label">Brought by</span><span class="w-brought-name">Guest name</span></div>
-    </div>
-    <div class="wine-bottle"></div>
-    <div class="wine-info">
-      <div class="info-text">
-        <div class="w-name">Wine 1</div>
-        <div class="w-producer">Producer to be announced</div>
-        <div class="w-meta"><span class="w-ml">Region</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Grape</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Vintage</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Notes</span><span class="w-mv">To be announced</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─────────────────────────────────────────────────────────
-     SLIDE 4 · WINE 2 · PLACEHOLDER
-     Presented by the guest who brings it. Producer, region, grape,
-     vintage and notes to be filled in once the bottle is known.
-     No map, bottle image or QR code yet.
-     ───────────────────────────────────────────────────────── -->
-<div class="slide slide-wine">
-  <div class="wine-map">
-    <div class="map-tag">Map to be added</div>
-  </div>
-  <div class="wine-panel">
-    <div class="panel-head">
-      <div class="w-counter">02 / 07</div>
-      <div class="w-appellation">Appellation to be announced</div>
-      <div class="w-hrule"></div>
-      <div class="w-brought"><span class="w-brought-label">Brought by</span><span class="w-brought-name">Guest name</span></div>
-    </div>
-    <div class="wine-bottle"></div>
-    <div class="wine-info">
-      <div class="info-text">
-        <div class="w-name">Wine 2</div>
-        <div class="w-producer">Producer to be announced</div>
-        <div class="w-meta"><span class="w-ml">Region</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Grape</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Vintage</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Notes</span><span class="w-mv">To be announced</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─────────────────────────────────────────────────────────
-     SLIDE 5 · WINE 3 · PLACEHOLDER
-     Presented by the guest who brings it. Producer, region, grape,
-     vintage and notes to be filled in once the bottle is known.
-     No map, bottle image or QR code yet.
-     ───────────────────────────────────────────────────────── -->
-<div class="slide slide-wine">
-  <div class="wine-map">
-    <div class="map-tag">Map to be added</div>
-  </div>
-  <div class="wine-panel">
-    <div class="panel-head">
-      <div class="w-counter">03 / 07</div>
-      <div class="w-appellation">Appellation to be announced</div>
-      <div class="w-hrule"></div>
-      <div class="w-brought"><span class="w-brought-label">Brought by</span><span class="w-brought-name">Guest name</span></div>
-    </div>
-    <div class="wine-bottle"></div>
-    <div class="wine-info">
-      <div class="info-text">
-        <div class="w-name">Wine 3</div>
-        <div class="w-producer">Producer to be announced</div>
-        <div class="w-meta"><span class="w-ml">Region</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Grape</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Vintage</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Notes</span><span class="w-mv">To be announced</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─────────────────────────────────────────────────────────
-     SLIDE 6 · WINE 4 · PLACEHOLDER
-     Presented by the guest who brings it. Producer, region, grape,
-     vintage and notes to be filled in once the bottle is known.
-     No map, bottle image or QR code yet.
-     ───────────────────────────────────────────────────────── -->
-<div class="slide slide-wine">
-  <div class="wine-map">
-    <div class="map-tag">Map to be added</div>
-  </div>
-  <div class="wine-panel">
-    <div class="panel-head">
-      <div class="w-counter">04 / 07</div>
-      <div class="w-appellation">Appellation to be announced</div>
-      <div class="w-hrule"></div>
-      <div class="w-brought"><span class="w-brought-label">Brought by</span><span class="w-brought-name">Guest name</span></div>
-    </div>
-    <div class="wine-bottle"></div>
-    <div class="wine-info">
-      <div class="info-text">
-        <div class="w-name">Wine 4</div>
-        <div class="w-producer">Producer to be announced</div>
-        <div class="w-meta"><span class="w-ml">Region</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Grape</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Vintage</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Notes</span><span class="w-mv">To be announced</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─────────────────────────────────────────────────────────
-     SLIDE 7 · WINE 5 · PLACEHOLDER
-     Presented by the guest who brings it. Producer, region, grape,
-     vintage and notes to be filled in once the bottle is known.
-     No map, bottle image or QR code yet.
-     ───────────────────────────────────────────────────────── -->
-<div class="slide slide-wine">
-  <div class="wine-map">
-    <div class="map-tag">Map to be added</div>
-  </div>
-  <div class="wine-panel">
-    <div class="panel-head">
-      <div class="w-counter">05 / 07</div>
-      <div class="w-appellation">Appellation to be announced</div>
-      <div class="w-hrule"></div>
-      <div class="w-brought"><span class="w-brought-label">Brought by</span><span class="w-brought-name">Guest name</span></div>
-    </div>
-    <div class="wine-bottle"></div>
-    <div class="wine-info">
-      <div class="info-text">
-        <div class="w-name">Wine 5</div>
-        <div class="w-producer">Producer to be announced</div>
-        <div class="w-meta"><span class="w-ml">Region</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Grape</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Vintage</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Notes</span><span class="w-mv">To be announced</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─────────────────────────────────────────────────────────
-     SLIDE 8 · WINE 6 · PLACEHOLDER
-     Presented by the guest who brings it. Producer, region, grape,
-     vintage and notes to be filled in once the bottle is known.
-     No map, bottle image or QR code yet.
-     ───────────────────────────────────────────────────────── -->
-<div class="slide slide-wine">
-  <div class="wine-map">
-    <div class="map-tag">Map to be added</div>
-  </div>
-  <div class="wine-panel">
-    <div class="panel-head">
-      <div class="w-counter">06 / 07</div>
-      <div class="w-appellation">Appellation to be announced</div>
-      <div class="w-hrule"></div>
-      <div class="w-brought"><span class="w-brought-label">Brought by</span><span class="w-brought-name">Guest name</span></div>
-    </div>
-    <div class="wine-bottle"></div>
-    <div class="wine-info">
-      <div class="info-text">
-        <div class="w-name">Wine 6</div>
-        <div class="w-producer">Producer to be announced</div>
-        <div class="w-meta"><span class="w-ml">Region</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Grape</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Vintage</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Notes</span><span class="w-mv">To be announced</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─────────────────────────────────────────────────────────
-     SLIDE 9 · WINE 7 · PLACEHOLDER
-     Presented by the guest who brings it. Producer, region, grape,
-     vintage and notes to be filled in once the bottle is known.
-     Final slide in the deck, ending on the last wine slide as the
-     donor does, with no separate closing slide.
-     No map, bottle image or QR code yet.
-     ───────────────────────────────────────────────────────── -->
-<div class="slide slide-wine">
-  <div class="wine-map">
-    <div class="map-tag">Map to be added</div>
-  </div>
-  <div class="wine-panel">
-    <div class="panel-head">
-      <div class="w-counter">07 / 07</div>
-      <div class="w-appellation">Appellation to be announced</div>
-      <div class="w-hrule"></div>
-      <div class="w-brought"><span class="w-brought-label">Brought by</span><span class="w-brought-name">Guest name</span></div>
-    </div>
-    <div class="wine-bottle"></div>
-    <div class="wine-info">
-      <div class="info-text">
-        <div class="w-name">Wine 7</div>
-        <div class="w-producer">Producer to be announced</div>
-        <div class="w-meta"><span class="w-ml">Region</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Grape</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Vintage</span><span class="w-mv">To be announced</span></div>
-        <div class="w-meta"><span class="w-ml">Notes</span><span class="w-mv">To be announced</span></div>
-      </div>
-    </div>
+<div class="slide slide-intro">
+  <div class="intro-label">The Order</div>
+  <div class="order-grid">
+    <div class="order-item"><span class="order-num">01</span><span class="order-who">Lorenzo &amp; Vincenzo</span></div>
+    <div class="order-item"><span class="order-num">02</span><span class="order-who">Silvio</span></div>
+    <div class="order-item"><span class="order-num">03</span><span class="order-who">Federico &amp; Laura</span></div>
+    <div class="order-item"><span class="order-num">04</span><span class="order-who">Filippo</span></div>
+    <div class="order-item"><span class="order-num">05</span><span class="order-who">Carlo</span></div>
+    <div class="order-item"><span class="order-num">06</span><span class="order-who">Quentin</span></div>
+    <div class="order-item"><span class="order-num">07</span><span class="order-who">Stefania</span></div>
+    <div class="order-item"><span class="order-num">08</span><span class="order-who">Francesco</span></div>
+    <div class="order-item"><span class="order-num">09</span><span class="order-who">Quentin</span></div>
   </div>
 </div>
