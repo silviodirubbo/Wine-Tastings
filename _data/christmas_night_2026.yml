@@ -59,13 +59,13 @@ wines:
     colour: "sparkling"
     country: "France"
     region: "Jura"
-    url: "https://www.vinetrail.co.uk/growers/domaine-des-marnes-blanches"
+    url: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
     image: "christmas-night-2026/bottle_marnes-blanches.png"
     presenters: "Lorenzo & Vincenzo"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
       - { file: "pinot-noir-across-regions/map_jura.jpg", tag: "Jura" }
-    qr: "pinot-noir-across-regions/qr_marnes-blanches.png"
+    qr: "christmas-night-2026/qr_marnes-blanches.png"
     rows:
       - { label: "Soil", value: "White marl, limestone topsoil" }
 
@@ -96,7 +96,7 @@ wines:
     colour: "white"
     country: "France"
     region: "Loire"
-    url: "https://beckywasserman.com/domaines/bodet-herold"
+    url: "https://www.mareehaute.vin/en/products/les-graippeaux-2024-etienne-bodet"
     image: "christmas-night-2026/bottle_bodet.png"
     presenters: "Federico & Laura"
     maps:
@@ -105,7 +105,7 @@ wines:
       - { file: "saumur-champigny/map_anjou_saumur.jpg", tag: "Anjou & Saumur" }
     qr: "christmas-night-2026/qr_bodet.png"
     rows:
-      - { label: "Lieu-dit", value: "Les Graippeaux, Ternay, 1.2 ha" }
+      - { label: "Lieu-dit", value: "Les Graippeaux" }
       - { label: "Soil", value: "Chalk under a clay-silt layer" }
 
   - name: "Bourgogne Chardonnay Vieilles Vignes"
@@ -116,7 +116,7 @@ wines:
     colour: "white"
     country: "France"
     region: "Burgundy"
-    url: "https://www.internationalfinewines.com.au/pages/pierre-labet"
+    url: "https://www.weibelweine.ch/en/winzer/pierre-labet"
     image: "christmas-night-2026/bottle_labet.png"
     presenters: "Filippo"
     maps:
@@ -134,7 +134,7 @@ wines:
     colour: "white"
     country: "France"
     region: "Burgundy"
-    url: "https://terlato.com/s/brand/a0o1R00000OFyiBQAT/domaine-michel-niellon"
+    url: "https://www.chassagne-montrachet.com/en/producteurs/domaine-michel-niellon-2/"
     image: "christmas-night-2026/bottle_niellon.png"
     presenters: "Carlo"
     maps:
@@ -176,7 +176,7 @@ wines:
     colour: "red"
     country: "Spain"
     region: "Castilla y León"
-    url: "https://www.temposvegasicilia.com/"
+    url: "https://www.temposvegasicilia.com/es/vino/233/pintia"
     image: "christmas-night-2026/bottle_pintia.png"
     presenters: "Stefania"
     maps:
@@ -194,7 +194,7 @@ wines:
     colour: "red"
     country: "Italy"
     region: "Campania"
-    url: "https://portovino.com/producer/luigi-tecce/"
+    url: "https://www.triplea.it/it/produttori-vino/luigi-tecce/luigi-tecce-69.html"
     image: "christmas-night-2026/bottle_tecce.png"
     presenters: "Francesco"
     maps:
@@ -214,7 +214,7 @@ wines:
     colour: "white"
     country: "France"
     region: "Bordeaux"
-    url: "https://www.chateaudefargues.com/en/?p=2212"
+    url: "https://www.chateaudefargues.com/"
     image: "christmas-night-2026/bottle_fargues.png"
     presenters: "Quentin"
     maps:

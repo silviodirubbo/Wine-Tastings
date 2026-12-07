@@ -50,7 +50,7 @@ below but no longer shown (rows removed 7 December).
 | ABV | 12.5% | excerpt | idealwine.com |
 | Farming | certified organic since 2013 | excerpt | fr.gaultmillau.com (artisans/domaine-des-marnes-blanches) |
 | Lieu-dit | none (blend; no single site named) | | |
-| Producer URL | no official site found; QR reuses the one already in the repo | | vinetrail.co.uk/growers/domaine-des-marnes-blanches (`pinot-noir-across-regions/qr_marnes-blanches.png`) |
+| Producer URL | QR target, set by the host on 7 December: lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html (own QR `christmas-night-2026/qr_marnes-blanches.png`; the Pinot Noir deck keeps its own file) | | |
 
 Brief check: "no dosage" confirmed; "30 months on lees" not confirmed (see
 above). Surname spelled Frémont by Gault&Millau, Fromont elsewhere.
@@ -89,9 +89,10 @@ Note: a similarly named house, Frédéric Levant, publishes 55% Meunier,
 
 **Étienne Bodet, Clos Durandière, Graippeaux 2024, Saumur blanc**
 
-On the slide: Saumur AOC; 2024; 100% Chenin Blanc; Lieu-dit Les Graippeaux,
-Ternay, 1.2 ha; Soil chalk under a clay-silt layer. Vines, élevage and the
-2024 note are kept below but no longer shown.
+On the slide: Saumur AOC; 2024; 100% Chenin Blanc; Lieu-dit Les Graippeaux
+(the commune and size, Ternay and 1.2 ha, are kept below but not shown);
+Soil chalk under a clay-silt layer. Vines, élevage and the 2024 note are
+kept below but no longer shown.
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -106,7 +107,7 @@ Ternay, 1.2 ha; Soil chalk under a clay-silt layer. Vines, élevage and the
 | Farming | biodynamic in one retailer text only: left off | excerpt, one source | joliscrus.com |
 | ABV | not found | | |
 | Lieu-dit | shown as "Parcel": sources call Les Graippeaux a parcel and a parcel cuvée; none calls it a cadastral lieu-dit | | |
-| Producer URL | no own site found; QR to the importer page | | beckywasserman.com/domaines/bodet-herold |
+| Producer URL | QR target, set by the host on 7 December: mareehaute.vin/en/products/les-graippeaux-2024-etienne-bodet | | |
 
 Brief check: "70-year-old massale selection" confirmed for the parcel;
 for 2024 the new parcel means the wine is not only that selection.
@@ -132,7 +133,7 @@ Lieu-dit).
 | ABV | not found for 2023 (13% for 2018) | | |
 | Soil | not found | | |
 | Lieu-dit | none (regional blend) | | |
-| Producer URL | chateaudelatour.com appears in third-party reports but could not be confirmed; QR to importer page | | internationalfinewines.com.au/pages/pierre-labet |
+| Producer URL | QR target, set by the host on 7 December: weibelweine.ch/en/winzer/pierre-labet | | |
 
 ---
 
@@ -153,7 +154,7 @@ gravelly limestone; Cellar Michel Coutoux, son-in-law, since 1991.
 | Vines | planted 2001 in one listing only: left off | excerpt, one source | firstleaf.com |
 | Élevage | stainless steel, then small barrels for the end of fermentation and malolactic; 8 to 9 months; 20 to 30% new (importer, 2019 sheet). Domaine-wide 20 to 30% new by cuvée. SommPicks says about a third new | excerpt; 2020 not found | terlato.com; tastingbook.com; sommpicks.com |
 | ABV | not found for Les Vergers 2020 (13% for the village 2020) | page (village wine only) | bbr.com |
-| Producer URL | no website found; QR to importer | | terlato.com/s/brand/a0o1R00000OFyiBQAT/domaine-michel-niellon |
+| Producer URL | QR target, set by the host on 7 December: chassagne-montrachet.com/en/producteurs/domaine-michel-niellon-2/ | | |
 
 ---
 
@@ -174,7 +175,7 @@ Jurassic limestone; Domaine Volnay, founded 1997.
 | Vines | domaine: 20 and 50 years; retailer: about 50 years, one block. Left off (undated, conflicting) | conflict | |
 | Vinification, élevage | not found for this cuvée (domaine-wide figures only: 50% whole bunch, 15 to 50% new oak by level) | | bourgogne-info.eu; vinous.com |
 | ABV | not found for 2017 | | |
-| Producer URL | nicolas-rossignol.com/en/home-2/ | excerpt (indexed) | |
+| Producer URL | QR target, set by the host on 7 December: nicolas-rossignol.com/en/home-2/ | | |
 
 The vineyard name is shared with other producers (Drouhin, Chanson hold
 parts of Clos des Mouches); sources about them were not used.
@@ -202,7 +203,7 @@ Altitude, harvest, élevage and ABV are kept below but no longer shown.
 | Bottling | April 2023 | excerpt, one source | |
 | ABV | 15.0% | excerpt | bodeboca.com |
 | Map | Spain (`christmas-night-2026/map_spain.png`), Castilla y León with DO Toro (`christmas-night-2026/map_castilla_y_leon.png`), supplied 7 December | | |
-| Producer URL | temposvegasicilia.com (its documents are indexed under m.temposvegasicilia.com) | excerpt | |
+| Producer URL | QR target, set by the host on 7 December: temposvegasicilia.com/es/vino/233/pintia | | |
 
 ---
 
@@ -227,7 +228,7 @@ about 40 days.
 | Vinification | native yeasts, open chestnut vats, about 40 days | excerpt | portovino.com |
 | Élevage | 12 months in 500 L tonneaux then 12 months in 50 hL botti on one sheet, other versions longer: vintage not stated, left off | conflict | portovino.com |
 | ABV | not found for 2016 (14.5% for 2018) | page (2018) | decanter.com |
-| Producer URL | no site resolved; QR to importer producer page | | portovino.com/producer/luigi-tecce/ |
+| Producer URL | QR target, set by the host on 7 December: triplea.it/it/produttori-vino/luigi-tecce/luigi-tecce-69.html | | |
 
 ---
 
@@ -251,7 +252,7 @@ kept below but no longer shown.
 | Élevage | official page: three-year-old barrels; retailer: one- and two-year-old barrels, aged 30 months. Slide says only "fermented and aged in barrel" | conflict on detail | chateaudefargues.com; ventealapropriete.com |
 | ABV | 13.5% | page and excerpt | ventealapropriete.com; chateaudefargues.com |
 | Soil, vineyard size | not found (size given as 15 to 21 ha by different sources) | conflict | |
-| Producer URL | chateaudefargues.com/en/?p=2212 (the 1998 vintage page) | excerpt (indexed) | |
+| Producer URL | QR target, set by the host on 7 December: chateaudefargues.com/ | | |
 
 ---
 
