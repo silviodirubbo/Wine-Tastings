@@ -267,8 +267,8 @@ place, not copied.
 | 2 | France, Champagne (`christmas-night-2026/map_champagne.png`), Montagne de Reims (`christmas-night-2026/map_montagne_de_reims.jpg`) | |
 | 3 | France, Loire (`saumur-champigny/map_loire.jpg`), Anjou & Saumur (`saumur-champigny/map_anjou_saumur.jpg`) | |
 | 4 | France, Burgundy (`bourgogne-chardonnay-brunello/map_bourgogne.jpg`), Côte de Beaune (`.../map_cote_de_beaune.jpg`) | |
-| 5 | as 4 | |
-| 6 | as 4 | |
+| 5 | as 4, then Chassagne-Montrachet · Les Vergers (`christmas-night-2026/map_chassagne_les_vergers.jpg`) | |
+| 6 | as 4, then Beaune · Clos des Mouches (`christmas-night-2026/map_beaune_clos_des_mouches.png`) | |
 | 7 | Spain (`christmas-night-2026/map_spain.png`), Castilla y León (`christmas-night-2026/map_castilla_y_leon.png`) | |
 | 8 | Italy (`bourgogne-chardonnay-brunello/map_italy.png`), Campania (`fiano-horizontal/map_campania.jpg`), Irpinia (`fiano-horizontal/map_irpinia.jpg`) | |
 | 9 | France, Bordeaux (`christmas-night-2026/map_bordeaux.jpg`), Sauternes (`christmas-night-2026/map_sauternes_barsac.jpg`) | |
@@ -277,7 +277,8 @@ Italy: of the two Italy maps in the repo, `bourgogne-chardonnay-brunello/map_ita
 was chosen, as it is drawn like the France map (coloured wine regions,
 blue sea, region names); `syrah-rhone-cortona/map_italy.jpg.png` is a
 physical map. The Spain, Castilla y León, Champagne, Montagne de Reims,
-Bordeaux and Sauternes maps were supplied on 7 December and live in
+Bordeaux and Sauternes maps, then the Les Vergers and Clos des Mouches
+climat maps, were supplied on 7 December and live in
 `assets/tastings/christmas-night-2026/`.
 
 ## Corrections to the brief
