@@ -41,6 +41,10 @@
     {% include story/upcoming-list.html %}
   {% elsif page.story_type == "note" %}
     {% include story/note.html %}
+  {% elsif page.story_type == "painting-cover" %}
+    {% include story/painting-cover.html %}
+  {% elsif page.story_type == "statement" %}
+    {% include story/statement.html %}
   {% endif %}
 </body>
 </html>
