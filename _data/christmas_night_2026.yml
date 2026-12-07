@@ -1,24 +1,43 @@
-# _data/christmas_night_2026.yml (branch christmas-night-draft only)
+# _data/christmas_night_2026.yml
 # ─────────────────────────────────────────────────────────────
 # The wines of Christmas Night 2026, in order of service. Read by
-# _tastings/christmas-night-2026.html for the wine slides.
+# _tastings/christmas-night-2026.html, which builds every wine slide from
+# this file: the number of slides per wine is set here, not in the deck.
 #
 # Standard fields (name, producer, vintage, appellation, blend, colour,
 # country, region, url) follow the tastings.yml schema: at go-live,
 # _golive/fill_wines.py copies exactly these into the tastings.yml entry,
 # replacing the nine blind placeholders. Everything else is deck-only.
 #
-#   presenters   shown on the intro slide and the detail slide
-#   area_map     path under assets/tastings/, the map of the intro slide
-#                (region level, no appellation text on that slide)
-#   area_tag     its label
-#   detail_map   optional closer map for the detail slide; when absent
-#                the detail slide repeats the area map
-#   detail_tag   its label
+#   presenters   shown on the first slide of the wine only
+#   maps         ordered list, from broad to close, one slide per entry:
+#                  - { file: "<path under assets/tastings/>", tag: "<label>" }
+#                first entry   the COUNTRY map; its slide carries the
+#                              counter, "Wine N" and the presenters. Its tag
+#                              is the country name only, and nothing on it
+#                              names the wine, producer, appellation,
+#                              region or grape
+#                middle entries  map slides with the counter only
+#                last entry    shown next to the card (counter,
+#                              appellation, name, producer, rows, QR)
+#                A wine with N maps gets N slides (N of 2 or more). With a
+#                single map the card slide repeats it. An entry whose file
+#                is empty or not found shows "Map to be supplied" with its
+#                tag, so the gap stays visible.
+#                To add a map: put the file in assets/tastings/<folder>/,
+#                then set its file (path from <folder>/) and tag in the
+#                wine's maps list, at the place it belongs from broad to
+#                close. Removing an entry removes its slide.
 #   qr           path under assets/tastings/ of the QR code (it encodes url)
 #   rows         card rows, label and value, only for facts the dossier
-#                (_golive/DOSSIER.md) supports; "not found" fields are
-#                left out
+#                (_golive/DOSSIER.md) supports. Shared labels, same
+#                spelling for every wine, in this order when present:
+#                  Area      commune or sub-region
+#                  Lieu-dit  a named parcel only (with its size)
+#                  Climat    the climat of a Burgundy 1er Cru
+#                  Soil      the soil only
+#                then the wine's own rows (Method, Dosage, Cellar,
+#                Domaine, Winery, Making, Owners, Sugar).
 #
 # No bottle images: none were supplied, so the card has no bottle and
 # tastings.yml gets no image field (the Wines page shows its outline).
@@ -29,100 +48,93 @@ wines:
     vintage: 2022
     appellation: "Crémant du Jura AOC"
     blend: "100% Chardonnay"
-    colour: sparkling
-    country: France
+    colour: "sparkling"
+    country: "France"
     region: "Jura"
     url: "https://www.vinetrail.co.uk/growers/domaine-des-marnes-blanches"
     presenters: "Lorenzo & Vincenzo"
-    area_map: "pinot-noir-across-regions/map_jura.jpg"
-    area_tag: "Jura"
+    maps:
+      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "pinot-noir-across-regions/map_jura.jpg", tag: "Jura" }
     qr: "pinot-noir-across-regions/qr_marnes-blanches.png"
     rows:
       - { label: "Area", value: "Sainte-Agnès, south Revermont" }
       - { label: "Soil", value: "White marl, limestone topsoil" }
       - { label: "Method", value: "Traditional method, base wine in old oak" }
       - { label: "Dosage", value: "None" }
-      - { label: "ABV", value: "12.5%" }
-      - { label: "Farming", value: "Certified organic since 2013" }
 
   - name: "Carte des Étoiles"
     producer: "Frédéric Levin"
     vintage: "NV"
     appellation: "Champagne AOC, Premier Cru, Brut"
     blend: "Meunier, Pinot Noir, Chardonnay"
-    colour: sparkling
-    country: France
+    colour: "sparkling"
+    country: "France"
     region: "Champagne"
     url: "https://www.signorvino.com/it/en/cantine-vinicole/FREDERIC_LEVIN.html"
     presenters: "Silvio"
-    area_map: "chateauneuf-du-pape-the-reds/map_france.jpg"
-    area_tag: "France · Wine Regions"
+    maps:
+      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "", tag: "Champagne" }
     qr: "christmas-night-2026/qr_levin.png"
     rows:
       - { label: "Area", value: "Montagne de Reims" }
-      - { label: "Vineyards", value: "8.5 ha in Trois-Puits, Montbré, Cormontreuil" }
       - { label: "Method", value: "Bottle-fermented, chalk cellars 8 m deep" }
-      - { label: "ABV", value: "12.5%" }
 
   - name: "Graippeaux"
     producer: "Étienne Bodet, Clos Durandière"
     vintage: 2024
     appellation: "Saumur AOC"
     blend: "100% Chenin Blanc"
-    colour: white
-    country: France
+    colour: "white"
+    country: "France"
     region: "Loire"
     url: "https://beckywasserman.com/domaines/bodet-herold"
     presenters: "Federico & Laura"
-    area_map: "saumur-champigny/map_anjou_saumur.jpg"
-    area_tag: "Anjou & Saumur"
+    maps:
+      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "saumur-champigny/map_anjou_saumur.jpg", tag: "Anjou & Saumur" }
     qr: "christmas-night-2026/qr_bodet.png"
     rows:
-      - { label: "Parcel", value: "Les Graippeaux, Ternay, 1.2 ha" }
+      - { label: "Lieu-dit", value: "Les Graippeaux, Ternay, 1.2 ha" }
       - { label: "Soil", value: "Chalk under a clay-silt layer" }
-      - { label: "Vines", value: "Massale selection, about 70 years old" }
-      - { label: "Élevage", value: "21 months in barrel, mostly 400 L" }
-      - { label: "Note", value: "2024 adds grapes from a new parcel" }
 
   - name: "Bourgogne Chardonnay Vieilles Vignes"
     producer: "Domaine Pierre Labet"
     vintage: 2023
     appellation: "Bourgogne AOC"
     blend: "100% Chardonnay"
-    colour: white
-    country: France
+    colour: "white"
+    country: "France"
     region: "Burgundy"
     url: "https://www.internationalfinewines.com.au/pages/pierre-labet"
     presenters: "Filippo"
-    area_map: "bourgogne-chardonnay-brunello/map_bourgogne.jpg"
-    area_tag: "Burgundy"
-    detail_map: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg"
-    detail_tag: "Côte de Beaune"
+    maps:
+      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "bourgogne-chardonnay-brunello/map_bourgogne.jpg", tag: "Burgundy" }
+      - { file: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg", tag: "Côte de Beaune" }
     qr: "christmas-night-2026/qr_labet.png"
     rows:
-      - { label: "Parcels", value: "Beaune and Chorey-lès-Beaune" }
-      - { label: "Vines", value: "Over 50 years old" }
-      - { label: "Élevage", value: "Oak barrels, in the cellars of Château de la Tour, Clos de Vougeot" }
+      - { label: "Area", value: "Beaune and Chorey-lès-Beaune" }
 
   - name: "Chassagne-Montrachet 1er Cru Les Vergers"
     producer: "Domaine Michel Niellon"
     vintage: 2020
     appellation: "Chassagne-Montrachet 1er Cru AOC"
     blend: "100% Chardonnay"
-    colour: white
-    country: France
+    colour: "white"
+    country: "France"
     region: "Burgundy"
     url: "https://terlato.com/s/brand/a0o1R00000OFyiBQAT/domaine-michel-niellon"
     presenters: "Carlo"
-    area_map: "bourgogne-chardonnay-brunello/map_bourgogne.jpg"
-    area_tag: "Burgundy"
-    detail_map: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg"
-    detail_tag: "Côte de Beaune"
+    maps:
+      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "bourgogne-chardonnay-brunello/map_bourgogne.jpg", tag: "Burgundy" }
+      - { file: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg", tag: "Côte de Beaune" }
     qr: "christmas-night-2026/qr_niellon.png"
     rows:
       - { label: "Climat", value: "Les Vergers, north of the village, towards Saint-Aubin" }
       - { label: "Soil", value: "Clay and gravelly limestone" }
-      - { label: "Élevage", value: "Steel, then barrel; 20 to 30% new oak" }
       - { label: "Cellar", value: "Michel Coutoux, son-in-law, since 1991" }
 
   - name: "Beaune 1er Cru Clos des Mouches"
@@ -130,15 +142,15 @@ wines:
     vintage: 2017
     appellation: "Beaune 1er Cru AOC"
     blend: "100% Pinot Noir"
-    colour: red
-    country: France
+    colour: "red"
+    country: "France"
     region: "Burgundy"
     url: "https://nicolas-rossignol.com/en/home-2/"
     presenters: "Quentin"
-    area_map: "bourgogne-chardonnay-brunello/map_bourgogne.jpg"
-    area_tag: "Burgundy"
-    detail_map: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg"
-    detail_tag: "Côte de Beaune"
+    maps:
+      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "bourgogne-chardonnay-brunello/map_bourgogne.jpg", tag: "Burgundy" }
+      - { file: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg", tag: "Côte de Beaune" }
     qr: "christmas-night-2026/qr_rossignol.png"
     rows:
       - { label: "Climat", value: "Clos des Mouches, on the slope towards Pommard" }
@@ -150,39 +162,37 @@ wines:
     vintage: 2021
     appellation: "DO Toro"
     blend: "100% Tinta de Toro"
-    colour: red
-    country: Spain
+    colour: "red"
+    country: "Spain"
     region: "Castilla y León"
     url: "https://www.temposvegasicilia.com/"
     presenters: "Stefania"
+    maps:
+      - { file: "", tag: "Spain" }
+      - { file: "", tag: "Toro" }
     qr: "christmas-night-2026/qr_pintia.png"
     rows:
-      - { label: "Winery", value: "San Román de Hornija, Valladolid" }
-      - { label: "Altitude", value: "About 700 m" }
       - { label: "Soil", value: "Sand and rolled pebbles on Duero terraces" }
-      - { label: "Harvest", value: "11 September to 4 October 2021, by hand" }
-      - { label: "Élevage", value: "French and American oak" }
-      - { label: "ABV", value: "15.0%" }
+      - { label: "Winery", value: "San Román de Hornija, Valladolid" }
 
   - name: "Poliphemo Riserva Vecchie Vigne"
     producer: "Luigi Tecce"
     vintage: 2016
     appellation: "Taurasi Riserva DOCG"
     blend: "100% Aglianico"
-    colour: red
-    country: Italy
+    colour: "red"
+    country: "Italy"
     region: "Campania"
     url: "https://portovino.com/producer/luigi-tecce/"
     presenters: "Francesco"
-    area_map: "fiano-horizontal/map_campania.jpg"
-    area_tag: "Campania"
-    detail_map: "fiano-horizontal/map_irpinia.jpg"
-    detail_tag: "Irpinia · Taurasi DOCG"
+    maps:
+      - { file: "bourgogne-chardonnay-brunello/map_italy.png", tag: "Italy" }
+      - { file: "fiano-horizontal/map_campania.jpg", tag: "Campania" }
+      - { file: "fiano-horizontal/map_irpinia.jpg", tag: "Irpinia · Taurasi DOCG" }
     qr: "christmas-night-2026/qr_tecce.png"
     rows:
-      - { label: "Vineyard", value: "Two parcels in Paternopoli, about 1 ha, 550 m" }
+      - { label: "Area", value: "Paternopoli, two parcels, about 1 ha" }
       - { label: "Soil", value: "Sandy clay-limestone with volcanic pyroclastic deposits" }
-      - { label: "Vines", value: "Over 80 years old, raggiera avellinese training" }
       - { label: "Making", value: "Native yeasts in open chestnut vats, about 40 days" }
 
   - name: "Château de Fargues"
@@ -190,17 +200,15 @@ wines:
     vintage: 1998
     appellation: "Sauternes AOC"
     blend: "80% Sémillon, 20% Sauvignon Blanc"
-    colour: white
-    country: France
+    colour: "white"
+    country: "France"
     region: "Bordeaux"
     url: "https://www.chateaudefargues.com/en/?p=2212"
     presenters: "Quentin"
-    area_map: "chateauneuf-du-pape-the-reds/map_france.jpg"
-    area_tag: "France · Wine Regions"
+    maps:
+      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "", tag: "Sauternes" }
     qr: "christmas-night-2026/qr_fargues.png"
     rows:
       - { label: "Owners", value: "Lur Saluces family, since 1472" }
-      - { label: "Harvest", value: "Four passes, 22 September to 28 October" }
       - { label: "Sugar", value: "125 g/L" }
-      - { label: "Élevage", value: "Fermented and aged in barrel" }
-      - { label: "ABV", value: "13.5%" }
