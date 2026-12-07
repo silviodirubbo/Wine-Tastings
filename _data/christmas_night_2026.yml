@@ -36,8 +36,11 @@
 #                  Lieu-dit  a named parcel only (with its size)
 #                  Climat    the climat of a Burgundy 1er Cru
 #                  Soil      the soil only
-#                then the wine's own rows (Method, Dosage, Cellar,
-#                Domaine, Winery, Making, Owners, Sugar).
+#                then the wine's own rows (today only Sugar). A wine
+#                with no rows has `rows: []`; its card shows vintage and
+#                grapes only.
+#   dosage       optional, deck-only: shown on the vintage line of the
+#                card ("Vintage 2022  Dosage Zero") instead of as a row.
 #
 #   image        bottle photo, path under assets/tastings/ (a 250 x 750
 #                transparent PNG). A standard field too: fill_wines.py
@@ -50,6 +53,7 @@ wines:
   - name: "Crémant du Jura Réserve"
     producer: "Domaine des Marnes Blanches"
     vintage: 2022
+    dosage: "Zero"
     appellation: "Crémant du Jura AOC"
     blend: "100% Chardonnay"
     colour: "sparkling"
@@ -63,10 +67,7 @@ wines:
       - { file: "pinot-noir-across-regions/map_jura.jpg", tag: "Jura" }
     qr: "pinot-noir-across-regions/qr_marnes-blanches.png"
     rows:
-      - { label: "Area", value: "Sainte-Agnès, south Revermont" }
       - { label: "Soil", value: "White marl, limestone topsoil" }
-      - { label: "Method", value: "Traditional method, base wine in old oak" }
-      - { label: "Dosage", value: "None" }
 
   - name: "Carte des Étoiles"
     producer: "Frédéric Levin"
@@ -85,11 +86,10 @@ wines:
       - { file: "christmas-night-2026/map_montagne_de_reims.jpg", tag: "Montagne de Reims" }
     qr: "christmas-night-2026/qr_levin.png"
     rows:
-      - { label: "Area", value: "Montagne de Reims" }
-      - { label: "Method", value: "Bottle-fermented, chalk cellars 8 m deep" }
+      - { label: "Lieu-dit", value: "Trois-Puits, Montagne de Reims" }
 
   - name: "Graippeaux"
-    producer: "Étienne Bodet, Clos Durandière"
+    producer: "Clos Durandière"
     vintage: 2024
     appellation: "Saumur AOC"
     blend: "100% Chenin Blanc"
@@ -124,8 +124,7 @@ wines:
       - { file: "bourgogne-chardonnay-brunello/map_bourgogne.jpg", tag: "Burgundy" }
       - { file: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg", tag: "Côte de Beaune" }
     qr: "christmas-night-2026/qr_labet.png"
-    rows:
-      - { label: "Area", value: "Beaune and Chorey-lès-Beaune" }
+    rows: []
 
   - name: "Chassagne-Montrachet 1er Cru Les Vergers"
     producer: "Domaine Michel Niellon"
@@ -145,9 +144,8 @@ wines:
       - { file: "christmas-night-2026/map_chassagne_les_vergers.jpg", tag: "Chassagne-Montrachet · Les Vergers" }
     qr: "christmas-night-2026/qr_niellon.png"
     rows:
-      - { label: "Climat", value: "Les Vergers, north of the village, towards Saint-Aubin" }
+      - { label: "Climat", value: "Les Vergers" }
       - { label: "Soil", value: "Clay and gravelly limestone" }
-      - { label: "Cellar", value: "Michel Coutoux, son-in-law, since 1991" }
 
   - name: "Beaune 1er Cru Clos des Mouches"
     producer: "Domaine Nicolas Rossignol"
@@ -167,12 +165,11 @@ wines:
       - { file: "christmas-night-2026/map_beaune_clos_des_mouches.png", tag: "Beaune · Clos des Mouches" }
     qr: "christmas-night-2026/qr_rossignol.png"
     rows:
-      - { label: "Climat", value: "Clos des Mouches, on the slope towards Pommard" }
-      - { label: "Soil", value: "Clay and limestone over hard Jurassic limestone" }
-      - { label: "Domaine", value: "Volnay, founded 1997" }
+      - { label: "Climat", value: "Clos des Mouches" }
+      - { label: "Soil", value: "Clay and limestone" }
 
   - name: "Pintia"
-    producer: "Bodegas y Viñedos Pintia (Tempos Vega Sicilia)"
+    producer: "Bodegas y Viñedos Pintia"
     vintage: 2021
     appellation: "DO Toro"
     blend: "100% Tinta de Toro"
@@ -187,8 +184,7 @@ wines:
       - { file: "christmas-night-2026/map_castilla_y_leon.png", tag: "Castilla y León" }
     qr: "christmas-night-2026/qr_pintia.png"
     rows:
-      - { label: "Soil", value: "Sand and rolled pebbles on Duero terraces" }
-      - { label: "Winery", value: "San Román de Hornija, Valladolid" }
+      - { label: "Soil", value: "Sand and rolled pebbles" }
 
   - name: "Poliphemo Riserva Vecchie Vigne"
     producer: "Luigi Tecce"
@@ -207,12 +203,11 @@ wines:
       - { file: "fiano-horizontal/map_irpinia.jpg", tag: "Irpinia · Taurasi DOCG" }
     qr: "christmas-night-2026/qr_tecce.png"
     rows:
-      - { label: "Area", value: "Paternopoli, two parcels, about 1 ha" }
-      - { label: "Soil", value: "Sandy clay-limestone with volcanic pyroclastic deposits" }
-      - { label: "Making", value: "Native yeasts in open chestnut vats, about 40 days" }
+      - { label: "Lieu-dit", value: "Paternopoli" }
+      - { label: "Soil", value: "Sandy clay-limestone" }
 
   - name: "Château de Fargues"
-    producer: "Château de Fargues (Lur Saluces)"
+    producer: "Château de Fargues"
     vintage: 1998
     appellation: "Sauternes AOC"
     blend: "80% Sémillon, 20% Sauvignon Blanc"
@@ -228,5 +223,4 @@ wines:
       - { file: "christmas-night-2026/map_sauternes_barsac.jpg", tag: "Sauternes" }
     qr: "christmas-night-2026/qr_fargues.png"
     rows:
-      - { label: "Owners", value: "Lur Saluces family, since 1472" }
       - { label: "Sugar", value: "125 g/L" }
