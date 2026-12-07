@@ -34,6 +34,10 @@ git merge --squash "origin/$BRANCH"
 #    merged tree, so it exists on main from this point).
 python3 _golive/fill_wines.py
 
+# 2b. Record the pixel sizes of the bottle images the wines now name
+#     (rewrites _data/image_sizes.yml; the --check below then passes).
+node scripts/image-sizes.js
+
 # 3. Checks and build, as in .github/workflows/check.yml.
 (cd scripts && npm ci --no-audit --no-fund --silent)
 node scripts/validate-data.js

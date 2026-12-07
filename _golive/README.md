@@ -55,10 +55,13 @@ What it does, in order, stopping before any push if a step fails:
 2. `git merge --squash origin/christmas-night-draft` (no commit yet);
 3. `python3 _golive/fill_wines.py`: replaces the nine placeholders of
    `christmas-night-2026` in `_data/tastings.yml` with the nine wines
-   (standard fields only) and sets `slides: true`;
-4. runs `scripts/validate-data.js`, `scripts/image-sizes.js --check`,
+   (standard fields only, bottle `image` included) and sets
+   `slides: true`;
+4. `node scripts/image-sizes.js`: records the bottle sizes in
+   `_data/image_sizes.yml`;
+5. runs `scripts/validate-data.js`, `scripts/image-sizes.js --check`,
    `bundle exec jekyll build` and `scripts/check-links.js _site`;
-5. commits everything as ONE commit on `main` and pushes it.
+6. commits everything as ONE commit on `main` and pushes it.
 
 To rehearse without committing or pushing: `bash _golive/golive.sh --dry-run`,
 then `git reset --hard origin/main` to undo.
@@ -86,9 +89,14 @@ git push origin main
   `_data/christmas_night_2026.yml`. To add or drop a slide, add or delete a
   `maps` entry; the deck needs no edit. Commit on this branch, then bring
   the file to `main` as above.
-- No bottle pictures. Adding them needs an `image` field in the data
-  file, a copy of it in `FIELDS` in `fill_wines.py`, and
-  `node scripts/image-sizes.js` (the Check workflow compares the table).
+- Bottle pictures are included: nine 250 x 750 transparent PNGs in
+  `assets/tastings/christmas-night-2026/bottle_<name>.png`, named by each
+  wine's `image` field in the data file. The deck shows them on the card
+  slide only. At go-live `fill_wines.py` copies `image` into
+  `tastings.yml` (so the Wines page shows the bottles) and `golive.sh`
+  runs `node scripts/image-sizes.js` to record their sizes before the
+  checks. To replace one, overwrite the file with a PNG of the same size
+  and commit it on both branches as above.
 - The card shows "Fully booked" through `force_fully_booked: true` on
   `main` (a display override; `_data/availability.yml` keeps the real
   count and is not edited by hand). The daily status sync removes the

@@ -4,7 +4,7 @@ slides: true. Part of the go-live step (_golive/README.md).
 
 Reads the wines from _data/christmas_night_2026.yml and writes, for each,
 only the standard tastings.yml fields (name, producer, vintage,
-appellation, blend, colour, country, region, url), replacing the blind
+appellation, blend, colour, country, region, url, image), replacing the blind
 placeholder list of the christmas-night-2026 entry. The rest of the file
 is left byte for byte as it is (comments and other entries included).
 
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TASTINGS = ROOT / "_data" / "tastings.yml"
 WINES = ROOT / "_data" / "christmas_night_2026.yml"
 SLUG = "christmas-night-2026"
-FIELDS = ["name", "producer", "vintage", "appellation", "blend", "colour", "country", "region", "url"]
+FIELDS = ["name", "producer", "vintage", "appellation", "blend", "colour", "country", "region", "url", "image"]
 
 
 def q(v):
