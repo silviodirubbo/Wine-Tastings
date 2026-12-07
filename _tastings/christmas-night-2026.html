@@ -1,10 +1,11 @@
 ---
 layout: presentation
 title: "Christmas Night 2026"
-# Blind deck. This version holds only what may be public before the
-# evening: the cover, the format of the night and the order of service
-# (numbers and presenters). Nothing here names a wine, producer,
-# appellation, grape or style.
+# Blind deck. Main holds only the cover, the format and the order of
+# service. The wine slides below live on the christmas-night-draft branch
+# until go-live (_golive/README.md). Wines, presenters, maps, QR codes and
+# card rows come from _data/christmas_night_2026.yml; sources and the
+# fields left out are in _golive/DOSSIER.md.
 ---
 <style>
 
@@ -114,6 +115,42 @@ title: "Christmas Night 2026"
 }
 .order-who { font-size: 30px; font-weight: 300; color: var(--ink); line-height: 1.15; }
 
+
+/* ── WINE SLIDES ────────────────────────────────────── */
+/* Two kinds per wine. The intro slide: area map, "Wine N" and the
+   presenters, nothing about the wine. The detail slide: closer map when
+   one exists, then the card. No bottle images were supplied, so the
+   card rows take the space the bottle would use. */
+.wine-intro-body {
+  flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center;
+}
+.wi-number { font-size: 84px; font-weight: 300; color: var(--ink); line-height: 1; letter-spacing: -.01em; }
+.wi-label {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 10px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light);
+  margin-top: 34px; margin-bottom: 8px;
+}
+.wi-who { font-size: 30px; font-weight: 300; font-style: italic; color: var(--green); line-height: 1.2; }
+.w-brought { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
+.w-brought-label {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-light);
+}
+.w-brought-name {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 9px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--green);
+}
+.slide-wine .wine-panel { padding-bottom: 88px; }
+.slide-wine .wine-info { flex: 1 1 auto; align-items: flex-end; margin-top: 18px; }
+.wd-rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; row-gap: 7px; margin-top: 4px; }
+.wd-rows .w-ml { min-width: 0; padding-top: 3px; }
+.wd-rows .w-mv { line-height: 1.3; overflow-wrap: anywhere; }
+.wine-qr { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wine-qr img { width: 74px; height: 74px; object-fit: contain; display: block; }
+.map-missing {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 11px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light);
+}
 </style>
 
 <!-- ─────────────────────────────────────────────────────────
@@ -177,3 +214,66 @@ title: "Christmas Night 2026"
     <div class="order-item"><span class="order-num">09</span><span class="order-who">Quentin</span></div>
   </div>
 </div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDES 4 ONWARDS · THE NINE WINES, from _data/christmas_night_2026.yml
+     Per wine: (a) intro slide, area map, "Wine N" and presenters only;
+     (b) detail slide, closer map when there is one, then the card.
+     A map named in the data shows only once its file exists, so a
+     missing file leaves a labelled empty map area rather than a broken
+     image. Same for the QR code.
+     ───────────────────────────────────────────────────────── -->
+{% assign cn_wines = site.data.christmas_night_2026.wines %}
+{% for w in cn_wines %}
+{% assign n = forloop.index %}
+{% capture counter %}{% if n < 10 %}0{% endif %}{{ n }} / {% if forloop.length < 10 %}0{% endif %}{{ forloop.length }}{% endcapture %}
+{% assign area_file = nil %}{% assign detail_file = nil %}{% assign qr_file = nil %}
+{% if w.area_map %}{% assign area_path = "/assets/tastings/" | append: w.area_map %}{% assign area_file = site.static_files | where: "path", area_path | first %}{% endif %}
+{% if w.detail_map %}{% assign detail_path = "/assets/tastings/" | append: w.detail_map %}{% assign detail_file = site.static_files | where: "path", detail_path | first %}{% endif %}
+{% if w.qr %}{% assign qr_path = "/assets/tastings/" | append: w.qr %}{% assign qr_file = site.static_files | where: "path", qr_path | first %}{% endif %}
+<div class="slide slide-wine">
+  <div class="wine-map">
+    {% if area_file %}<img src="{{ site.baseurl }}{{ area_path }}" alt="Map: {{ w.area_tag }}" loading="lazy">
+    <div class="map-tag">{{ w.area_tag }}</div>{% else %}<div class="map-missing">Map to be supplied</div>{% endif %}
+  </div>
+  <div class="wine-panel">
+    <div class="panel-head">
+      <div class="w-counter">{{ counter }}</div>
+      <div class="w-hrule"></div>
+    </div>
+    <div class="wine-intro-body">
+      <div class="wi-number">Wine {{ n }}</div>
+      <div class="wi-label">Presented by</div>
+      <div class="wi-who">{{ w.presenters }}</div>
+    </div>
+  </div>
+</div>
+<div class="slide slide-wine">
+  <div class="wine-map">
+    {% if detail_file %}<img src="{{ site.baseurl }}{{ detail_path }}" alt="Map: {{ w.detail_tag }}" loading="lazy">
+    <div class="map-tag">{{ w.detail_tag }}</div>{% elsif area_file %}<img src="{{ site.baseurl }}{{ area_path }}" alt="Map: {{ w.area_tag }}" loading="lazy">
+    <div class="map-tag">{{ w.area_tag }}</div>{% else %}<div class="map-missing">Map to be supplied</div>{% endif %}
+  </div>
+  <div class="wine-panel">
+    <div class="panel-head">
+      <div class="w-counter">{{ counter }}</div>
+      <div class="w-appellation">{{ w.appellation }}</div>
+      <div class="w-hrule"></div>
+      <div class="w-brought"><span class="w-brought-label">Presented by</span><span class="w-brought-name">{{ w.presenters }}</span></div>
+    </div>
+    <div class="wine-info">
+      <div class="info-text">
+        <div class="w-name">{{ w.name }}</div>
+        <div class="w-producer">{{ w.producer }}</div>
+        <div class="wd-rows">
+          <span class="w-ml">Vintage</span><span class="w-mv">{{ w.vintage }}</span>
+          <span class="w-ml">Grapes</span><span class="w-mv">{{ w.blend }}</span>
+          {% for r in w.rows %}<span class="w-ml">{{ r.label }}</span><span class="w-mv">{{ r.value }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% if qr_file %}<div class="wine-qr"><img src="{{ site.baseurl }}{{ qr_path }}" alt="QR code for wine {{ n }}" loading="lazy"></div>{% endif %}
+    </div>
+  </div>
+</div>
+{% endfor %}
