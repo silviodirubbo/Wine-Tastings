@@ -127,8 +127,9 @@ title: "Christmas Night 2026"
                      rows, QR
    The card slide shows the bottle (image in the data file) above the
    rows, placed and styled as in the Muscadet deck. Opening and map
-   slides never show it. A wine without an image keeps the card without
-   a bottle: the rows then take the space the bottle would use. */
+   slides never show it. A wine without an image, or whose file is not
+   found, gets the card without a bottle and with a single rule (the one
+   under the head); the rows then take the space the bottle would use. */
 .wine-intro-body {
   flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center;
 }
@@ -142,6 +143,9 @@ title: "Christmas Night 2026"
 .slide-wine .wine-panel { padding-bottom: 88px; }
 .slide-wine .wine-info { flex: 1 1 auto; align-items: flex-end; margin-top: 18px; }
 .slide-wine .wine-bottle + .wine-info { flex: 0 0 auto; }
+/* No bottle: the head rule is the only rule (no second rule above an
+   empty gap); the rows sit at the foot of the panel. */
+.slide-wine .panel-head + .wine-info { border-top: 0; padding-top: 0; }
 .wd-rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; row-gap: 7px; margin-top: 4px; }
 .wd-rows .w-ml { min-width: 0; padding-top: 3px; }
 .wd-rows .w-mv { line-height: 1.3; overflow-wrap: anywhere; }
