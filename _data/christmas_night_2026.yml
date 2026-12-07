@@ -142,6 +142,7 @@ wines:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
       - { file: "bourgogne-chardonnay-brunello/map_bourgogne.jpg", tag: "Burgundy" }
       - { file: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg", tag: "Côte de Beaune" }
+      - { file: "christmas-night-2026/map_chassagne_les_vergers.jpg", tag: "Chassagne-Montrachet · Les Vergers" }
     qr: "christmas-night-2026/qr_niellon.png"
     rows:
       - { label: "Climat", value: "Les Vergers, north of the village, towards Saint-Aubin" }
@@ -163,6 +164,7 @@ wines:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
       - { file: "bourgogne-chardonnay-brunello/map_bourgogne.jpg", tag: "Burgundy" }
       - { file: "bourgogne-chardonnay-brunello/map_cote_de_beaune.jpg", tag: "Côte de Beaune" }
+      - { file: "christmas-night-2026/map_beaune_clos_des_mouches.png", tag: "Beaune · Clos des Mouches" }
     qr: "christmas-night-2026/qr_rossignol.png"
     rows:
       - { label: "Climat", value: "Clos des Mouches, on the slope towards Pommard" }
