@@ -5,7 +5,7 @@
 # this file: the number of slides per wine is set here, not in the deck.
 #
 # Standard fields (name, producer, vintage, appellation, blend, colour,
-# country, region, url) follow the tastings.yml schema: at go-live,
+# country, region, url, image) follow the tastings.yml schema: at go-live,
 # _golive/fill_wines.py copies exactly these into the tastings.yml entry,
 # replacing the nine blind placeholders. Everything else is deck-only.
 #
@@ -39,8 +39,12 @@
 #                then the wine's own rows (Method, Dosage, Cellar,
 #                Domaine, Winery, Making, Owners, Sugar).
 #
-# No bottle images: none were supplied, so the card has no bottle and
-# tastings.yml gets no image field (the Wines page shows its outline).
+#   image        bottle photo, path under assets/tastings/ (a 250 x 750
+#                transparent PNG). A standard field too: fill_wines.py
+#                copies it into tastings.yml, so the Wines page shows the
+#                bottle after go-live. In the deck it appears on the card
+#                slide only; a wine without it keeps the card without a
+#                bottle.
 # ─────────────────────────────────────────────────────────────
 wines:
   - name: "Crémant du Jura Réserve"
@@ -52,6 +56,7 @@ wines:
     country: "France"
     region: "Jura"
     url: "https://www.vinetrail.co.uk/growers/domaine-des-marnes-blanches"
+    image: "christmas-night-2026/bottle_marnes-blanches.png"
     presenters: "Lorenzo & Vincenzo"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
@@ -72,6 +77,7 @@ wines:
     country: "France"
     region: "Champagne"
     url: "https://www.signorvino.com/it/en/cantine-vinicole/FREDERIC_LEVIN.html"
+    image: "christmas-night-2026/bottle_levin.png"
     presenters: "Silvio"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
@@ -90,6 +96,7 @@ wines:
     country: "France"
     region: "Loire"
     url: "https://beckywasserman.com/domaines/bodet-herold"
+    image: "christmas-night-2026/bottle_bodet.png"
     presenters: "Federico & Laura"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
@@ -108,6 +115,7 @@ wines:
     country: "France"
     region: "Burgundy"
     url: "https://www.internationalfinewines.com.au/pages/pierre-labet"
+    image: "christmas-night-2026/bottle_labet.png"
     presenters: "Filippo"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
@@ -126,6 +134,7 @@ wines:
     country: "France"
     region: "Burgundy"
     url: "https://terlato.com/s/brand/a0o1R00000OFyiBQAT/domaine-michel-niellon"
+    image: "christmas-night-2026/bottle_niellon.png"
     presenters: "Carlo"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
@@ -146,6 +155,7 @@ wines:
     country: "France"
     region: "Burgundy"
     url: "https://nicolas-rossignol.com/en/home-2/"
+    image: "christmas-night-2026/bottle_rossignol.png"
     presenters: "Quentin"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
@@ -166,6 +176,7 @@ wines:
     country: "Spain"
     region: "Castilla y León"
     url: "https://www.temposvegasicilia.com/"
+    image: "christmas-night-2026/bottle_pintia.png"
     presenters: "Stefania"
     maps:
       - { file: "", tag: "Spain" }
@@ -184,6 +195,7 @@ wines:
     country: "Italy"
     region: "Campania"
     url: "https://portovino.com/producer/luigi-tecce/"
+    image: "christmas-night-2026/bottle_tecce.png"
     presenters: "Francesco"
     maps:
       - { file: "bourgogne-chardonnay-brunello/map_italy.png", tag: "Italy" }
@@ -204,6 +216,7 @@ wines:
     country: "France"
     region: "Bordeaux"
     url: "https://www.chateaudefargues.com/en/?p=2212"
+    image: "christmas-night-2026/bottle_fargues.png"
     presenters: "Quentin"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
