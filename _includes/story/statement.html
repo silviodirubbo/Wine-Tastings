@@ -1,0 +1,29 @@
+{% comment %}
+  Statement: one idea per slide on a light ground, with room around it.
+  Dots, a mono label, then either a large headline (headline: list of
+  lines, <em> takes the green italic) or a list of short lines set large
+  with a 1px rule between them (lines: list).
+  Page front matter: dots_chapter, story_bg (offwhite), label, and
+  headline or lines.
+{% endcomment %}
+<style>
+  .story-statement .story-dots { margin-bottom: 0; }
+  .story-statement__label { font-family: var(--font-mono); font-weight: 300; font-size: 27px; letter-spacing: .16em; text-transform: uppercase; color: #8A8480; margin: 0; }
+  .story-statement__body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding-bottom: 80px; }
+  .story-statement__label + .story-statement__head, .story-statement__label + .story-statement__lines { margin-top: 64px; }
+  .story-statement__head { font-family: var(--font-serif); font-weight: 300; font-size: 138px; line-height: 1.06; letter-spacing: -.015em; color: var(--ink); margin: 0; }
+  .story-statement__head em { font-style: italic; color: var(--green); }
+  .story-statement__lines { list-style: none; margin: 0; padding: 0; }
+  .story-statement__lines li { font-family: var(--font-serif); font-weight: 300; font-size: 66px; line-height: 1.2; color: var(--ink); padding: 46px 0; border-top: 1px solid var(--rule); }
+  .story-statement__lines li:last-child { border-bottom: 1px solid var(--rule); }
+</style>
+<div class="story story--{{ page.story_bg | default: 'offwhite' }} story-statement">
+  <div class="story__inner">
+    {% include story/dots.html %}
+    <div class="story-statement__body">
+      {% if page.label %}<p class="story-statement__label">{{ page.label }}</p>{% endif %}
+      {% if page.headline %}<h1 class="story-statement__head">{{ page.headline | join: "<br>" }}</h1>{% endif %}
+      {% if page.lines %}<ul class="story-statement__lines">{% for l in page.lines %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  </div>
+</div>

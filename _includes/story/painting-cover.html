@@ -1,0 +1,50 @@
+{% comment %}
+  Painting cover: an evening's deck cover redrawn for the Story canvas.
+  The painting fills the canvas (cropped, never stretched) under a flat
+  ink veil, as on the deck cover; dots, then the cover block (eyebrow,
+  title, subtitle, short gold rule, meta line, gold line), the painting
+  credit and the link bar.
+  Page front matter: dots_chapter, painting (image under assets/tastings/),
+  painting_position (CSS background-position, to keep the figures in the
+  vertical crop), veil (ink veil opacity, default 0.62 as on the deck),
+  eyebrow, title (list of lines), subtitle, meta, meta_gold,
+  credit_title, credit_artist, credit_note.
+{% endcomment %}
+<style>
+  .story-pcover { background: var(--ink); }
+  .story-pcover__art { position: absolute; inset: 0; z-index: 0; background-size: cover; background-repeat: no-repeat; }
+  .story-pcover__veil { position: absolute; inset: 0; z-index: 0; background: rgba(26,24,20,var(--veil)); }
+  .story-pcover .story-dots { margin-bottom: 0; }
+  .story-pcover__block { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding-top: 96px; }
+  .story-pcover__eyebrow { font-family: var(--font-mono); font-weight: 300; font-size: 27px; letter-spacing: .16em; text-transform: uppercase; color: rgba(253,252,250,.72); margin: 0 0 48px; }
+  .story-pcover__title { font-family: var(--font-serif); font-weight: 300; font-size: 172px; line-height: .98; letter-spacing: -.01em; color: var(--warm-white); margin: 0; }
+  .story-pcover__sub { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 64px; color: var(--warm-white); margin: 14px 0 0; }
+  .story-pcover__rule { width: 96px; height: 1px; background: #8B6914; margin: 38px auto; }
+  .story-pcover__meta { font-family: var(--font-mono); font-weight: 300; font-size: 25px; letter-spacing: .1em; text-transform: uppercase; color: rgba(253,252,250,.8); line-height: 1.6; margin: 0; }
+  .story-pcover__gold { font-family: var(--font-mono); font-weight: 400; font-size: 25px; letter-spacing: .1em; text-transform: uppercase; color: #8B6914; line-height: 1.6; margin: 10px 0 0; }
+  .story-pcover__credit { flex: 0 0 auto; margin-bottom: 40px; font-family: var(--font-mono); font-weight: 300; }
+  .story-pcover__credit-title { font-style: italic; font-size: 22px; letter-spacing: .06em; color: rgba(253,252,250,.62); }
+  .story-pcover__credit-artist { font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: rgba(253,252,250,.5); margin-top: 6px; }
+  .story-pcover__credit-note { font-size: 19px; letter-spacing: .04em; color: rgba(253,252,250,.42); margin-top: 8px; }
+</style>
+<div class="story story--dark story-pcover" style="--veil: {{ page.veil | default: 0.62 }};">
+  <div class="story-pcover__art" style="background-image: url('{{ '/assets/tastings/' | append: page.painting | relative_url }}'); background-position: {{ page.painting_position | default: 'center' }};" aria-hidden="true"></div>
+  <div class="story-pcover__veil" aria-hidden="true"></div>
+  <div class="story__inner">
+    {% include story/dots.html %}
+    <div class="story-pcover__block">
+      <p class="story-pcover__eyebrow">{{ page.eyebrow }}</p>
+      <h1 class="story-pcover__title">{{ page.title | join: "<br>" }}</h1>
+      <p class="story-pcover__sub">{{ page.subtitle }}</p>
+      <div class="story-pcover__rule"></div>
+      <p class="story-pcover__meta">{{ page.meta }}</p>
+      <p class="story-pcover__gold">{{ page.meta_gold }}</p>
+    </div>
+    <div class="story-pcover__credit">
+      <div class="story-pcover__credit-title">{{ page.credit_title }}</div>
+      <div class="story-pcover__credit-artist">{{ page.credit_artist }}</div>
+      <div class="story-pcover__credit-note">{{ page.credit_note }}</div>
+    </div>
+    {% include story/linkbar.html %}
+  </div>
+</div>
