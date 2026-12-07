@@ -32,9 +32,10 @@ excerpt of the cited page), **conflict** (sources disagree, left off).
 
 **Domaine des Marnes Blanches, Crémant du Jura Réserve 2022**
 
-On the slide: Crémant du Jura AOC; 2022; 100% Chardonnay; area Sainte-Agnès,
-south Revermont; soil white marl, limestone topsoil; traditional method,
-base wine in old oak; dosage none; 12.5%; certified organic since 2013.
+On the slide: Crémant du Jura AOC; 2022; 100% Chardonnay; Area Sainte-Agnès,
+south Revermont; Soil white marl, limestone topsoil; Method traditional
+method, base wine in old oak; Dosage none. ABV and farming are researched
+below but no longer shown (rows removed 7 December).
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -61,9 +62,9 @@ above). Surname spelled Frémont by Gault&Millau, Fromont elsewhere.
 **Frédéric Levin, Carte des Étoiles, Champagne Premier Cru Brut NV**
 
 On the slide: Champagne AOC, Premier Cru, Brut; NV; Meunier, Pinot Noir,
-Chardonnay (no percentages); area Montagne de Reims; vineyards 8.5 ha in
-Trois-Puits, Montbré, Cormontreuil; bottle-fermented, chalk cellars 8 m
-deep; 12.5%.
+Chardonnay (no percentages); Area Montagne de Reims; Method bottle-fermented,
+chalk cellars 8 m deep. No Lieu-dit: Trois-Puits, Montbré and Cormontreuil
+are villages, not a named parcel, and the village list was dropped.
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -88,10 +89,9 @@ Note: a similarly named house, Frédéric Levant, publishes 55% Meunier,
 
 **Étienne Bodet, Clos Durandière, Graippeaux 2024, Saumur blanc**
 
-On the slide: Saumur AOC; 2024; 100% Chenin Blanc; parcel Les Graippeaux,
-Ternay, 1.2 ha; chalk under a clay-silt layer; massale selection about 70
-years old; 21 months in barrel, mostly 400 L; 2024 adds grapes from a new
-parcel.
+On the slide: Saumur AOC; 2024; 100% Chenin Blanc; Lieu-dit Les Graippeaux,
+Ternay, 1.2 ha; Soil chalk under a clay-silt layer. Vines, élevage and the
+2024 note are kept below but no longer shown.
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -117,9 +117,9 @@ for 2024 the new parcel means the wine is not only that selection.
 
 **Domaine Pierre Labet, Bourgogne Chardonnay Vieilles Vignes 2023**
 
-On the slide: Bourgogne AOC; 2023; 100% Chardonnay; parcels in Beaune and
-Chorey-lès-Beaune; vines over 50 years old; oak barrels, in the cellars of
-Château de la Tour, Clos de Vougeot.
+On the slide: Bourgogne AOC; 2023; 100% Chardonnay; Area Beaune and
+Chorey-lès-Beaune (communes, not named parcels, so Area rather than
+Lieu-dit).
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -141,9 +141,8 @@ Château de la Tour, Clos de Vougeot.
 **Domaine Michel Niellon, Chassagne-Montrachet 1er Cru Les Vergers 2020**
 
 On the slide: Chassagne-Montrachet 1er Cru AOC; 2020; 100% Chardonnay;
-climat Les Vergers, north of the village towards Saint-Aubin; clay and
-gravelly limestone; steel then barrel, 20 to 30% new oak; Michel Coutoux,
-son-in-law, since 1991.
+Climat Les Vergers, north of the village towards Saint-Aubin; Soil clay and
+gravelly limestone; Cellar Michel Coutoux, son-in-law, since 1991.
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -162,9 +161,9 @@ son-in-law, since 1991.
 
 **Domaine Nicolas Rossignol, Beaune 1er Cru Clos des Mouches 2017**
 
-On the slide: Beaune 1er Cru AOC; 2017; 100% Pinot Noir; climat Clos des
-Mouches, on the slope towards Pommard; clay and limestone over hard
-Jurassic limestone; domaine in Volnay, founded 1997.
+On the slide: Beaune 1er Cru AOC; 2017; 100% Pinot Noir; Climat Clos des
+Mouches, on the slope towards Pommard; Soil clay and limestone over hard
+Jurassic limestone; Domaine Volnay, founded 1997.
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -186,10 +185,9 @@ parts of Clos des Mouches); sources about them were not used.
 
 **Pintia 2021, Bodegas y Viñedos Pintia (Tempos Vega Sicilia)**
 
-On the slide: DO Toro; 2021; 100% Tinta de Toro; winery San Román de
-Hornija, Valladolid; about 700 m; sand and rolled pebbles on Duero
-terraces; harvest 11 September to 4 October 2021, by hand; French and
-American oak; 15.0%.
+On the slide: DO Toro; 2021; 100% Tinta de Toro; Soil sand and rolled
+pebbles on Duero terraces; Winery San Román de Hornija, Valladolid.
+Altitude, harvest, élevage and ABV are kept below but no longer shown.
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -212,10 +210,11 @@ American oak; 15.0%.
 
 **Luigi Tecce, Poliphemo Riserva Vecchie Vigne 2016**
 
-On the slide: Taurasi Riserva DOCG; 2016; 100% Aglianico; two parcels in
-Paternopoli, about 1 ha, 550 m; sandy clay-limestone with volcanic
-pyroclastic deposits; vines over 80 years old, raggiera avellinese
-training; native yeasts in open chestnut vats, about 40 days.
+On the slide: Taurasi Riserva DOCG; 2016; 100% Aglianico; Area
+Paternopoli, two parcels, about 1 ha (the parcels are not named, so Area
+rather than Lieu-dit; altitude dropped); Soil sandy clay-limestone with
+volcanic pyroclastic deposits; Making native yeasts in open chestnut vats,
+about 40 days.
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -236,9 +235,9 @@ training; native yeasts in open chestnut vats, about 40 days.
 
 **Château de Fargues 1998, Sauternes AOC**
 
-On the slide: Sauternes AOC; 1998; 80% Sémillon, 20% Sauvignon Blanc; Lur
-Saluces family since 1472; four passes, 22 September to 28 October; 125 g/L
-sugar; fermented and aged in barrel; 13.5%.
+On the slide: Sauternes AOC; 1998; 80% Sémillon, 20% Sauvignon Blanc; Owners
+Lur Saluces family, since 1472; Sugar 125 g/L. Harvest, élevage and ABV are
+kept below but no longer shown.
 
 | Field | Value | Grade | Source |
 | --- | --- | --- | --- |
@@ -258,21 +257,26 @@ sugar; fermented and aged in barrel; 13.5%.
 
 ## Maps
 
-| Wine | Intro slide | Detail slide | Status |
-| --- | --- | --- | --- |
-| 1 | `pinot-noir-across-regions/map_jura.jpg` | same | reused |
-| 2 | `chateauneuf-du-pape-the-reds/map_france.jpg` | same | **missing**: Champagne / Montagne de Reims map |
-| 3 | `saumur-champigny/map_anjou_saumur.jpg` | same | reused |
-| 4 | `bourgogne-chardonnay-brunello/map_bourgogne.jpg` | `.../map_cote_de_beaune.jpg` | reused |
-| 5 | as 4 | as 4 | reused |
-| 6 | as 4 | as 4 | reused |
-| 7 | none | none | **missing**: Spain overview and Toro DO map |
-| 8 | `fiano-horizontal/map_campania.jpg` | `fiano-horizontal/map_irpinia.jpg` (shows Taurasi DOCG and Paternopoli) | reused |
-| 9 | `chateauneuf-du-pape-the-reds/map_france.jpg` | same | **missing**: Sauternes / Bordeaux map |
+Each wine's `maps` list in `_data/christmas_night_2026.yml`, broad to
+close, one slide per entry (updated 7 December). Maps are referenced in
+place, not copied.
 
-Maps are referenced in place, not copied, as the README asks for shared
-maps. Wikimedia Commons was not reachable from the sandbox, so no new map
-was fetched.
+| Wine | Maps, in order | Missing |
+| --- | --- | --- |
+| 1 | France (`chateauneuf-du-pape-the-reds/map_france.jpg`), Jura (`pinot-noir-across-regions/map_jura.jpg`) | |
+| 2 | France, Champagne | **Champagne** |
+| 3 | France, Anjou & Saumur (`saumur-champigny/map_anjou_saumur.jpg`) | |
+| 4 | France, Burgundy (`bourgogne-chardonnay-brunello/map_bourgogne.jpg`), Côte de Beaune (`.../map_cote_de_beaune.jpg`) | |
+| 5 | as 4 | |
+| 6 | as 4 | |
+| 7 | Spain, Toro | **Spain**, **Toro** |
+| 8 | Italy (`bourgogne-chardonnay-brunello/map_italy.png`), Campania (`fiano-horizontal/map_campania.jpg`), Irpinia (`fiano-horizontal/map_irpinia.jpg`) | |
+| 9 | France, Sauternes | **Sauternes** |
+
+Italy: of the two Italy maps in the repo, `bourgogne-chardonnay-brunello/map_italy.png`
+was chosen, as it is drawn like the France map (coloured wine regions,
+blue sea, region names); `syrah-rhone-cortona/map_italy.jpg.png` is a
+physical map. No Spain map exists under `assets/tastings`.
 
 ## Corrections to the brief
 

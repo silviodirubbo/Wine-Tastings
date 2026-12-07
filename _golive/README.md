@@ -6,16 +6,38 @@ nothing here is ever built into `_site`.
 
 ## What is where
 
-| On `main` (public now) | On `christmas-night-draft` only |
-| --- | --- |
-| Deck: cover, format, order of service (numbers and presenters) | Deck: plus 18 wine slides (intro and detail per wine) |
-| `tastings.yml`: 9 blind placeholders, `slides: false`, 12 guests | `_data/christmas_night_2026.yml`: wines, presenters, maps, QR, card rows |
-| | `assets/tastings/christmas-night-2026/qr_*.png` (8 QR codes) |
-| | `_golive/`: this README, `DOSSIER.md`, `fill_wines.py`, `golive.sh` |
+Since the preview commit of 7 December (1742ae2 on `main`), the deck, its
+data file and the QR codes are on both branches, with identical content:
+the full deck is reachable on the live site by its direct URL, but nothing
+links to it (`tastings.yml` keeps the blind placeholders and
+`slides: false`).
 
-The branch was cut from `main` after the blind commit, so the squash merge
-below applies cleanly. The `tastings.yml` entry is the same on both until
-go-live.
+| On `main` and `christmas-night-draft` (same content) | On `christmas-night-draft` only |
+| --- | --- |
+| `_tastings/christmas-night-2026.html`: cover, format, order of service, then the wine slides | `_golive/`: this README, `DOSSIER.md`, `fill_wines.py`, `golive.sh` |
+| `_data/christmas_night_2026.yml`: wines, presenters, maps, QR, card rows | the README pointer to this folder |
+| `assets/tastings/christmas-night-2026/qr_*.png` (8 QR codes) | |
+| `tastings.yml`: 9 blind placeholders, `slides: false`, 12 guests | |
+
+Keep any later change to the deck or the data file identical on both
+branches (commit on the draft branch, then
+`git checkout christmas-night-draft -- <files>` on `main`), so the squash
+merge below stays clean.
+
+## The wine slides
+
+Built entirely from each wine's `maps` list in the data file, broad to
+close, one slide per entry:
+
+1. first entry, the country map: counter, "Wine N", presenters, nothing
+   else (the tag is the country name);
+2. middle entries: counter and map only;
+3. last entry: the map next to the card (counter, appellation, name,
+   producer, rows, QR). A wine with a single map repeats it here.
+
+So the slide count of a wine is the length of its list (at least 2), and
+changing it is a data edit. An entry with an empty or missing file shows
+"Map to be supplied" with its tag. Today: 22 wine slides, 25 in all.
 
 ## Go live (one step)
 
@@ -56,16 +78,18 @@ git push origin main
 
 ## Before going live
 
-- Missing maps (see `DOSSIER.md`): a Spain or Toro map for wine 7 (its
-  slides show "Map to be supplied" until a file is named in the data), and
-  closer Champagne and Sauternes maps for wines 2 and 9 (they show the
-  France map). To add one: put the file in
-  `assets/tastings/christmas-night-2026/`, set `area_map` or `detail_map`
-  in `_data/christmas_night_2026.yml`, commit on this branch.
+- Missing maps, shown as "Map to be supplied" with their tag: wine 2
+  Champagne, wine 7 Spain and Toro, wine 9 Sauternes. To add one: put the
+  file in `assets/tastings/<folder>/` (for a new map,
+  `assets/tastings/christmas-night-2026/`), then set its `file` (path from
+  `<folder>/`) and `tag` in that wine's `maps` list in
+  `_data/christmas_night_2026.yml`. To add or drop a slide, add or delete a
+  `maps` entry; the deck needs no edit. Commit on this branch, then bring
+  the file to `main` as above.
 - No bottle pictures. Adding them needs an `image` field in the data
   file, a copy of it in `FIELDS` in `fill_wines.py`, and
   `node scripts/image-sizes.js` (the Check workflow compares the table).
-- `_data/availability.yml` still reads 9 taken (from the last calendar
-  sync), so the public card shows "3 places available" against the new
-  capacity of 12 until the sync counts the current invites. Do not edit
-  it by hand (README, step 7).
+- The card shows "Fully booked" through `force_fully_booked: true` on
+  `main` (a display override; `_data/availability.yml` keeps the real
+  count and is not edited by hand). The daily status sync removes the
+  override once the tasting is past.
