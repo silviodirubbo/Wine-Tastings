@@ -31,13 +31,15 @@ close, one slide per entry:
 
 1. first entry, the country map: counter, "Wine N", presenters, nothing
    else (the tag is the country name);
-2. middle entries: counter and map only;
-3. last entry: the map next to the card (counter, appellation, name,
-   producer, rows, QR). A wine with a single map repeats it here.
+2. every other entry: its own map next to the full card (counter,
+   appellation, name, producer, bottle, rows, QR). The card is the same
+   on each of these slides; only the map changes. A wine with a single
+   map repeats it on a second slide, with the card.
 
 So the slide count of a wine is the length of its list (at least 2), and
 changing it is a data edit. An entry with an empty or missing file shows
-"Map to be supplied" with its tag. Today: 22 wine slides, 25 in all.
+"Map to be supplied" with its tag (none does today). Today: 25 wine
+slides, 28 in all.
 
 ## Go live (one step)
 
@@ -81,9 +83,8 @@ git push origin main
 
 ## Before going live
 
-- Missing maps, shown as "Map to be supplied" with their tag: wine 2
-  Champagne, wine 7 Spain and Toro, wine 9 Sauternes. To add one: put the
-  file in `assets/tastings/<folder>/` (for a new map,
+- Every map is in place (no "Map to be supplied" left). To add one: put
+  the file in `assets/tastings/<folder>/` (for a new map,
   `assets/tastings/christmas-night-2026/`), then set its `file` (path from
   `<folder>/`) and `tag` in that wine's `maps` list in
   `_data/christmas_night_2026.yml`. To add or drop a slide, add or delete a

@@ -17,11 +17,11 @@
 #                              is the country name only, and nothing on it
 #                              names the wine, producer, appellation,
 #                              region or grape
-#                middle entries  map slides with the counter only
-#                last entry    shown next to the card (counter,
-#                              appellation, name, producer, rows, QR)
+#                every other entry  its map next to the full card
+#                              (counter, appellation, name, producer,
+#                              bottle, rows, QR), the same card on each
 #                A wine with N maps gets N slides (N of 2 or more). With a
-#                single map the card slide repeats it. An entry whose file
+#                single map a second slide repeats it with the card. An entry whose file
 #                is empty or not found shows "Map to be supplied" with its
 #                tag, so the gap stays visible.
 #                To add a map: put the file in assets/tastings/<folder>/,
@@ -81,7 +81,8 @@ wines:
     presenters: "Silvio"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
-      - { file: "", tag: "Champagne" }
+      - { file: "christmas-night-2026/map_champagne.png", tag: "Champagne" }
+      - { file: "christmas-night-2026/map_montagne_de_reims.jpg", tag: "Montagne de Reims" }
     qr: "christmas-night-2026/qr_levin.png"
     rows:
       - { label: "Area", value: "Montagne de Reims" }
@@ -100,6 +101,7 @@ wines:
     presenters: "Federico & Laura"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "saumur-champigny/map_loire.jpg", tag: "Loire" }
       - { file: "saumur-champigny/map_anjou_saumur.jpg", tag: "Anjou & Saumur" }
     qr: "christmas-night-2026/qr_bodet.png"
     rows:
@@ -179,8 +181,8 @@ wines:
     image: "christmas-night-2026/bottle_pintia.png"
     presenters: "Stefania"
     maps:
-      - { file: "", tag: "Spain" }
-      - { file: "", tag: "Toro" }
+      - { file: "christmas-night-2026/map_spain.png", tag: "Spain" }
+      - { file: "christmas-night-2026/map_castilla_y_leon.png", tag: "Castilla y León" }
     qr: "christmas-night-2026/qr_pintia.png"
     rows:
       - { label: "Soil", value: "Sand and rolled pebbles on Duero terraces" }
@@ -220,7 +222,8 @@ wines:
     presenters: "Quentin"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
-      - { file: "", tag: "Sauternes" }
+      - { file: "christmas-night-2026/map_bordeaux.jpg", tag: "Bordeaux" }
+      - { file: "christmas-night-2026/map_sauternes_barsac.jpg", tag: "Sauternes" }
     qr: "christmas-night-2026/qr_fargues.png"
     rows:
       - { label: "Owners", value: "Lur Saluces family, since 1472" }

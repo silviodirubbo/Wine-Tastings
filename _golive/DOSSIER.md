@@ -201,7 +201,7 @@ Altitude, harvest, élevage and ABV are kept below but no longer shown.
 | Élevage | French and American oak (Decantalo, Vinissimus). Time: 11 months (one source, 15% steel, barrels and foudres, 75% new), 12 months (Vinissimus), 14 months (Gourmet Hunters): time left off | conflict on time | decantalo.com; vinissimus.com; gourmethunters.com |
 | Bottling | April 2023 | excerpt, one source | |
 | ABV | 15.0% | excerpt | bodeboca.com |
-| Map | **missing**: no Spain or Toro map in the repo | | |
+| Map | Spain (`christmas-night-2026/map_spain.png`), Castilla y León with DO Toro (`christmas-night-2026/map_castilla_y_leon.png`), supplied 7 December | | |
 | Producer URL | temposvegasicilia.com (its documents are indexed under m.temposvegasicilia.com) | excerpt | |
 
 ---
@@ -264,19 +264,21 @@ place, not copied.
 | Wine | Maps, in order | Missing |
 | --- | --- | --- |
 | 1 | France (`chateauneuf-du-pape-the-reds/map_france.jpg`), Jura (`pinot-noir-across-regions/map_jura.jpg`) | |
-| 2 | France, Champagne | **Champagne** |
-| 3 | France, Anjou & Saumur (`saumur-champigny/map_anjou_saumur.jpg`) | |
+| 2 | France, Champagne (`christmas-night-2026/map_champagne.png`), Montagne de Reims (`christmas-night-2026/map_montagne_de_reims.jpg`) | |
+| 3 | France, Loire (`saumur-champigny/map_loire.jpg`), Anjou & Saumur (`saumur-champigny/map_anjou_saumur.jpg`) | |
 | 4 | France, Burgundy (`bourgogne-chardonnay-brunello/map_bourgogne.jpg`), Côte de Beaune (`.../map_cote_de_beaune.jpg`) | |
 | 5 | as 4 | |
 | 6 | as 4 | |
-| 7 | Spain, Toro | **Spain**, **Toro** |
+| 7 | Spain (`christmas-night-2026/map_spain.png`), Castilla y León (`christmas-night-2026/map_castilla_y_leon.png`) | |
 | 8 | Italy (`bourgogne-chardonnay-brunello/map_italy.png`), Campania (`fiano-horizontal/map_campania.jpg`), Irpinia (`fiano-horizontal/map_irpinia.jpg`) | |
-| 9 | France, Sauternes | **Sauternes** |
+| 9 | France, Bordeaux (`christmas-night-2026/map_bordeaux.jpg`), Sauternes (`christmas-night-2026/map_sauternes_barsac.jpg`) | |
 
 Italy: of the two Italy maps in the repo, `bourgogne-chardonnay-brunello/map_italy.png`
 was chosen, as it is drawn like the France map (coloured wine regions,
 blue sea, region names); `syrah-rhone-cortona/map_italy.jpg.png` is a
-physical map. No Spain map exists under `assets/tastings`.
+physical map. The Spain, Castilla y León, Champagne, Montagne de Reims,
+Bordeaux and Sauternes maps were supplied on 7 December and live in
+`assets/tastings/christmas-night-2026/`.
 
 ## Corrections to the brief
 
