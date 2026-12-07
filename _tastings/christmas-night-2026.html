@@ -1,12 +1,12 @@
 ---
 layout: presentation
 title: "Christmas Night 2026"
-# Blind deck. Slides 1 to 3 (cover, format, order of service) are written
-# here. Every wine slide after them is built from
-# _data/christmas_night_2026.yml, one slide per entry of the wine's maps
-# list: the country map with "Wine N" and the presenters, then every
-# closer map next to the same full card. Changing a
-# wine's slide count is a data edit only. Sources and the fields left out
+# Blind deck. Slides 1 and 2 (the cover, then the evening: format and
+# order of service on one slide) are written here. Every wine slide after
+# them is built from _data/christmas_night_2026.yml, one slide per entry
+# of the wine's maps list: the country map with "Wine N" and the
+# presenters, then every closer map next to the same full card. Changing
+# a wine's slide count is a data edit only. Sources and the fields left out
 # are in _golive/DOSSIER.md; going live is in _golive/README.md.
 ---
 <style>
@@ -58,88 +58,47 @@ title: "Christmas Night 2026"
   margin-top: 5px; max-width: 230px; line-height: 1.5;
 }
 
-/* ── FORMAT AND ORDER SLIDES ─────────────────────────── */
-.slide-intro {
-  background: var(--warm-white); color: var(--ink);
-  flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 72px; cursor: pointer;
-}
-.intro-label {
-  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px;
-  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 18px;
-}
-.intro-grapes {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-.intro-grape-primary {
-  font-size: 112px; font-weight: 300; color: var(--ink); letter-spacing: -.02em;
-}
-.intro-grape-secondary {
-  font-size: 40px; font-weight: 300; font-style: italic; color: var(--ink-mid);
-  margin-top: 14px; letter-spacing: -.01em;
-}
-
-.intro-vline { width: 1px; height: 38px; background: var(--rule); margin: 28px auto; }
-.intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 640px; }
-.ig-label {
-  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 20px;
-  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 8px;
-}
-.ig-val { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.5; }
-.ig-val em { color: var(--green); font-style: italic; }
-
-/* format and order slides: a header line (label left, hairline), then
-   an asymmetric two-column body. Cormorant for the figures and names,
-   DM Mono for labels and numbers, green the only accent. */
-.slide-intro.slide-plan {
-  flex-direction: column; align-items: stretch; justify-content: flex-start;
-  text-align: left; padding: 92px 104px 96px;
-}
-.plan-head { display: flex; align-items: center; gap: 28px; margin-bottom: 24px; }
-.plan-head .intro-label { margin-bottom: 0; white-space: nowrap; font-size: 15px; letter-spacing: .24em; }
-.plan-head .plan-rule { flex: 1 1 auto; height: 1px; background: var(--rule); }
-.plan-body { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; }
-.plan-main { flex: 0 0 600px; padding-right: 64px; }
-.plan-side { flex: 1 1 auto; padding-left: 64px; border-left: 1px solid var(--rule); }
-.plan-cap {
+/* ── THE EVENING (slide 2) ──────────────────────────── */
+/* One slide for the format and the order of service, read across a
+   room: nothing under 18px for text, 12px for DM Mono labels. The
+   853/427 split is the card slides' map and panel, so the opening has
+   the deck's proportion. Left: headline and the rules of the night.
+   Right, on the off-white panel: the order of service. */
+.slide-intro { background: var(--warm-white); color: var(--ink); cursor: pointer; }
+.slide-evening { flex-direction: row; }
+.ev-lab {
   font-family: 'DM Mono', monospace; font-weight: 300; font-size: 12px;
-  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light); line-height: 1.6;
+  letter-spacing: .16em; text-transform: uppercase; color: #8A8480;
 }
-
-/* format: four key facts as large light figures, the rest as a list */
-.fmt-figs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; row-gap: 44px; }
-.fmt-fig { border-top: 1px solid var(--rule); padding-top: 18px; }
-.fmt-num, .order-fig { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
-.fmt-num { font-size: 104px; font-weight: 300; line-height: .9; color: var(--ink); letter-spacing: -.02em; margin-bottom: 14px; }
-.fmt-num em { font-style: italic; color: var(--green); font-size: 92px; letter-spacing: -.01em; }
-.fmt-rules { list-style: none; counter-reset: rule; }
-.fmt-rules li {
-  counter-increment: rule; display: grid; grid-template-columns: 44px 1fr; align-items: baseline;
-  font-size: 26px; font-weight: 300; line-height: 1.3; color: var(--ink-mid);
-  padding: 20px 0; border-bottom: 1px solid var(--rule);
+.ev-main {
+  flex: 0 0 853px; padding: 0 117px 0 96px;
+  display: flex; flex-direction: column; justify-content: center;
 }
-.fmt-rules li:first-child { padding-top: 0; }
-.fmt-rules li::before {
-  content: counter(rule, decimal-leading-zero);
-  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 12px;
-  letter-spacing: .14em; color: var(--ink-light);
+.ev-head {
+  font-size: 96px; font-weight: 300; line-height: .98; letter-spacing: -.015em;
+  color: var(--ink); margin: 24px 0 42px;
 }
-
-/* order: one large figure on the left, a 3 x 3 grid of the nine wines */
-.order-fig { font-size: 200px; font-weight: 300; line-height: .78; color: var(--ink); letter-spacing: -.03em; margin: 0 0 34px -8px; }
-.slide-plan .plan-main.order-left { flex: 0 0 260px; padding-right: 56px; }
-.slide-plan .plan-side.order-right { padding-left: 64px; }
-.order-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 44px; row-gap: 30px; }
-.order-item { border-top: 1px solid var(--rule); padding-top: 14px; }
-.order-num {
-  display: block; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 12px;
-  letter-spacing: .2em; color: var(--ink-light); margin-bottom: 10px;
+.ev-head em { font-style: italic; color: var(--green); }
+.ev-rules {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; row-gap: 18px;
+  border-top: 1px solid var(--rule); padding-top: 26px;
 }
-.order-who { display: block; font-size: 34px; font-weight: 400; font-style: italic; color: var(--green); line-height: 1.1; }
+.ev-rules p { margin: 0; font-size: 21px; font-weight: 300; line-height: 1.3; color: var(--ink-mid); }
+.ev-order {
+  flex: 0 0 427px; background: var(--off-white);
+  padding: 0 64px; display: flex; flex-direction: column; justify-content: center;
+}
+.ev-order .ev-lab { margin-bottom: 20px; }
+.ev-row {
+  display: flex; align-items: baseline; gap: 22px;
+  padding: 9px 0; border-bottom: 1px solid var(--rule);
+}
+.ev-row:last-child { border-bottom: 0; }
+.ev-num {
+  flex: 0 0 auto; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 13px;
+  letter-spacing: .14em; color: #8A8480;
+}
+.ev-who { font-size: 28px; font-weight: 400; font-style: italic; color: var(--green); line-height: 1.1; }
 
 /* ── WINE SLIDES ────────────────────────────────────── */
 /* Two kinds, both built from the wine's maps list (see the loop at the
@@ -215,58 +174,37 @@ title: "Christmas Night 2026"
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     SLIDE 2 · FORMAT OF THE NIGHT
-     No images. Four key facts as large figures, the other rules as a
-     numbered list; nothing names a wine.
+     SLIDE 2 · THE EVENING: format and order of service on one slide.
+     No images. Blind: numbers and presenters only, nothing names or
+     hints at a wine, producer, grape, region or style.
      ───────────────────────────────────────────────────────── -->
-<div class="slide slide-intro slide-plan">
-  <div class="plan-head"><div class="intro-label">The Format</div><div class="plan-rule"></div></div>
-  <div class="plan-body">
-    <div class="plan-main fmt-figs">
-      <div class="fmt-fig"><div class="fmt-num">12</div><div class="plan-cap">Guests</div></div>
-      <div class="fmt-fig"><div class="fmt-num">9</div><div class="plan-cap">Wines</div></div>
-      <div class="fmt-fig"><div class="fmt-num"><em>Blind</em></div><div class="plan-cap">You only know your own wine</div></div>
-      <div class="fmt-fig"><div class="fmt-num">1</div><div class="plan-cap">Food item per wine,<br>prepared by Silvio</div></div>
+<div class="slide slide-intro slide-evening">
+  <div class="ev-main">
+    <div class="ev-lab">Christmas Night · The evening</div>
+    <div class="ev-head">Twelve guests,<br><em>nine</em> wines,<br>poured blind.</div>
+    <div class="ev-rules">
+      <p>Each bottle is brought and presented by its guest or guests</p>
+      <p>You only know your own wine</p>
+      <p>One food item per wine, prepared by Silvio</p>
+      <p>Costs are pooled and split equally</p>
     </div>
-    <div class="plan-side">
-      <ol class="fmt-rules">
-        <li>Each bottle is brought and presented by its guest or guests</li>
-        <li>Costs are pooled and split equally</li>
-        <li>Served in the order of the next slide</li>
-      </ol>
-    </div>
+  </div>
+  <div class="ev-order">
+    <div class="ev-lab">Served in this order</div>
+      <div class="ev-row"><span class="ev-num">01</span><span class="ev-who">Lorenzo &amp; Vincenzo</span></div>
+      <div class="ev-row"><span class="ev-num">02</span><span class="ev-who">Silvio</span></div>
+      <div class="ev-row"><span class="ev-num">03</span><span class="ev-who">Federico &amp; Laura</span></div>
+      <div class="ev-row"><span class="ev-num">04</span><span class="ev-who">Filippo</span></div>
+      <div class="ev-row"><span class="ev-num">05</span><span class="ev-who">Carlo</span></div>
+      <div class="ev-row"><span class="ev-num">06</span><span class="ev-who">Quentin</span></div>
+      <div class="ev-row"><span class="ev-num">07</span><span class="ev-who">Stefania</span></div>
+      <div class="ev-row"><span class="ev-num">08</span><span class="ev-who">Francesco</span></div>
+      <div class="ev-row"><span class="ev-num">09</span><span class="ev-who">Quentin</span></div>
   </div>
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     SLIDE 3 · ORDER OF SERVICE
-     Number and presenter(s) only: no wine, no style, no food.
-     ───────────────────────────────────────────────────────── -->
-<div class="slide slide-intro slide-plan">
-  <div class="plan-head"><div class="intro-label">The Order</div><div class="plan-rule"></div></div>
-  <div class="plan-body">
-    <div class="plan-main order-left">
-      <div class="order-fig">9</div>
-      <div class="plan-cap">Wines, served<br>in this order,<br>each presented<br>by its guests</div>
-    </div>
-    <div class="plan-side order-right">
-      <div class="order-grid">
-        <div class="order-item"><span class="order-num">01</span><span class="order-who">Lorenzo &amp; Vincenzo</span></div>
-        <div class="order-item"><span class="order-num">02</span><span class="order-who">Silvio</span></div>
-        <div class="order-item"><span class="order-num">03</span><span class="order-who">Federico &amp; Laura</span></div>
-        <div class="order-item"><span class="order-num">04</span><span class="order-who">Filippo</span></div>
-        <div class="order-item"><span class="order-num">05</span><span class="order-who">Carlo</span></div>
-        <div class="order-item"><span class="order-num">06</span><span class="order-who">Quentin</span></div>
-        <div class="order-item"><span class="order-num">07</span><span class="order-who">Stefania</span></div>
-        <div class="order-item"><span class="order-num">08</span><span class="order-who">Francesco</span></div>
-        <div class="order-item"><span class="order-num">09</span><span class="order-who">Quentin</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─────────────────────────────────────────────────────────
-     SLIDES 4 ONWARDS · THE NINE WINES, from _data/christmas_night_2026.yml
+     SLIDES 3 ONWARDS · THE NINE WINES, from _data/christmas_night_2026.yml
      Each wine gets one slide per entry of its maps list, broad to close:
        first entry    opening slide: country map, counter, "Wine N",
                       presenters. Nothing else, so nothing names the wine
