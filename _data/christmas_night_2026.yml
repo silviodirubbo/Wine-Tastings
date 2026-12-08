@@ -61,7 +61,7 @@ wines:
     region: "Jura"
     url: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
     image: "christmas-night-2026/bottle_marnes-blanches.png"
-    presenters: "Lorenzo & Vincenzo"
+    presenters: "Silvio"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
       - { file: "pinot-noir-across-regions/map_jura.jpg", tag: "Jura" }
