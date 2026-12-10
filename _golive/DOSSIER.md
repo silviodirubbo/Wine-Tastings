@@ -5,6 +5,26 @@ service: what the slide carries, where each fact comes from, what was not
 found, and where the brief was corrected. Nothing here is on the slides
 unless it is listed under "On the slide".
 
+## Update, 10 December 2026 (read before the sections below)
+
+- Lineup change (a5cfdf3 on main): wine 1 is now Domaine de la Taille
+  aux Loups, Triple Zéro, Montlouis-sur-Loire AOC, NV; wine 2 is the
+  Marnes Blanches Crémant du Jura Réserve 2022; the Frédéric Levin
+  Champagne is out of the lineup. The per-wine sections below still
+  follow the earlier lineup and have not been rewritten.
+- Triple Zéro facts are as in `_data/christmas_night_2026.yml`. The
+  grapes (100% Chenin Blanc) and the zero dosage rest on retailers and
+  the back label, not on the producer. QR target:
+  comptoirdesmillesimes.com (the `url` in the data file), decoded back
+  to that exact URL.
+- The Triple Zéro now has a bottle image:
+  `assets/tastings/christmas-night-2026/bottle_taille-aux-loups.png`
+  (250 x 750, transparent, same trim as the other bottles), cut from the
+  photo uploaded on 10 December. The untouched upload is kept in
+  `assets/tastings/christmas-night-2026/_originals/`, which the site
+  build skips. Its maps come from the Vouvray and Montlouis tasting:
+  France, Loire, Montlouis.
+
 ## How this was checked (read first)
 
 Research ran on 6 December 2026 from a sandbox whose network allowed web
