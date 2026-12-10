@@ -14,16 +14,20 @@ unless it is listed under "On the slide".
   follow the earlier lineup and have not been rewritten.
 - Triple Zéro facts are as in `_data/christmas_night_2026.yml`. The
   grapes (100% Chenin Blanc) and the zero dosage rest on retailers and
-  the back label, not on the producer. QR target:
-  comptoirdesmillesimes.com (the `url` in the data file), decoded back
-  to that exact URL.
+  the back label, not on the producer. QR target, set by the host on 10 December:
+  jacky-blot.fr (the `url` in the data file), decoded back to that
+  exact URL.
 - The Triple Zéro now has a bottle image:
   `assets/tastings/christmas-night-2026/bottle_taille-aux-loups.png`
   (250 x 750, transparent, same trim as the other bottles), cut from the
   photo uploaded on 10 December. The untouched upload is kept in
   `assets/tastings/christmas-night-2026/_originals/`, which the site
   build skips. Its maps come from the Vouvray and Montlouis tasting:
-  France, Loire, Montlouis.
+  France, Loire, Montlouis, then Montlouis vineyards (added 10 December:
+  the domaine at Husseau and its lieux-dits Clos Michet, Clos Mosny,
+  Les Défrocs, Les Borderies, Les Bournais).
+- The bottle and QR files of the wine that left the lineup were removed
+  from the repo on 10 December.
 
 ## How this was checked (read first)
 
