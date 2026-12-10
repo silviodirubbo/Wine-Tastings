@@ -60,6 +60,7 @@ wines:
     country: "France"
     region: "Loire"
     url: "https://www.comptoirdesmillesimes.com/domaine-de-la-taille-aux-loups/triple-zero-la-taille-aux-loups-jacky-blot.html"
+    image: "christmas-night-2026/bottle_taille-aux-loups.png"
     presenters: "Silvio"
     maps:
       - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
