@@ -50,6 +50,25 @@
 #                bottle.
 # ─────────────────────────────────────────────────────────────
 wines:
+  - name: "Triple Zéro"
+    producer: "Domaine de la Taille aux Loups"
+    vintage: "NV"
+    dosage: "Zero"
+    appellation: "Montlouis-sur-Loire AOC"
+    blend: "100% Chenin Blanc"
+    colour: "sparkling"
+    country: "France"
+    region: "Loire"
+    url: "https://www.comptoirdesmillesimes.com/domaine-de-la-taille-aux-loups/triple-zero-la-taille-aux-loups-jacky-blot.html"
+    presenters: "Silvio"
+    maps:
+      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
+      - { file: "vouvray-montlouis/map_loire.jpg", tag: "Loire" }
+      - { file: "vouvray-montlouis/map_montlouis_aop.png", tag: "Montlouis" }
+    qr: "christmas-night-2026/qr_taille-aux-loups.png"
+    rows:
+      - { label: "Area", value: "Montlouis-sur-Loire" }
+
   - name: "Crémant du Jura Réserve"
     producer: "Domaine des Marnes Blanches"
     vintage: 2022
@@ -68,25 +87,6 @@ wines:
     qr: "christmas-night-2026/qr_marnes-blanches.png"
     rows:
       - { label: "Soil", value: "White marl, limestone topsoil" }
-
-  - name: "Carte des Étoiles"
-    producer: "Frédéric Levin"
-    vintage: "NV"
-    appellation: "Champagne AOC, Premier Cru, Brut"
-    blend: "53% Pinot Meunier, 24% Pinot Noir, 23% Chardonnay"
-    colour: "sparkling"
-    country: "France"
-    region: "Champagne"
-    url: "https://www.signorvino.com/it/en/cantine-vinicole/FREDERIC_LEVIN.html"
-    image: "christmas-night-2026/bottle_levin.png"
-    presenters: "Silvio"
-    maps:
-      - { file: "chateauneuf-du-pape-the-reds/map_france.jpg", tag: "France" }
-      - { file: "christmas-night-2026/map_champagne.png", tag: "Champagne" }
-      - { file: "christmas-night-2026/map_montagne_de_reims.jpg", tag: "Montagne de Reims" }
-    qr: "christmas-night-2026/qr_levin.png"
-    rows:
-      - { label: "Lieu-dit", value: "Trois-Puits, Montagne de Reims" }
 
   - name: "Graippeaux"
     producer: "Clos Durandière"
