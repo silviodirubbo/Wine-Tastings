@@ -175,6 +175,22 @@ title: "Christmas Night 2026"
   margin-top: 3px; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 12px;
   letter-spacing: .14em; color: var(--ink-light);
 }
+
+/* ── THANK YOU (closing slide 2) ───────────────────── */
+/* Airy and centred, as the grape-intro slides of past decks: a DM Mono
+   label, the headline in Cormorant, one hairline, then the body. */
+.slide-thanks {
+  background: var(--warm-white); color: var(--ink);
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 72px 160px;
+}
+.th-label {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 13px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light);
+}
+.th-title { font-size: 112px; font-weight: 300; line-height: 1; letter-spacing: -.02em; color: var(--ink); margin-top: 26px; }
+.th-rule { width: 48px; height: 0; border-top: 1px solid var(--rule); margin: 44px auto; }
+.th-body { max-width: 720px; font-size: 30px; font-weight: 300; line-height: 1.45; color: var(--ink-mid); }
 </style>
 
 <!-- ─────────────────────────────────────────────────────────
@@ -326,4 +342,14 @@ title: "Christmas Night 2026"
 {% endfor %}
   </div>
 {% endfor %}
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     CLOSING SLIDE 2 · THANK YOU. No names, by design.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-thanks">
+  <div class="th-label">Cellar 2026</div>
+  <div class="th-title">Thank you.</div>
+  <div class="th-rule"></div>
+  <p class="th-body">Nineteen tastings, twenty-eight different people around the table. You turned a small project into something big and meaningful this year, and set the foundation for an even stronger year ahead.</p>
 </div>
