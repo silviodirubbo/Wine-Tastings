@@ -72,6 +72,12 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    ```
    It needs the Ruby toolchain as well (it runs its own Jekyll build). The fonts are self-hosted (`assets/fonts/`), so no access to Google Fonts is needed.
 
+## Christmas Night 2026 (branch christmas-night-draft)
+
+The wine slides of this blind tasting are kept on this branch until the
+evening. Go-live is one step, documented in `_golive/README.md`
+(`bash _golive/golive.sh`). Research and sources: `_golive/DOSSIER.md`.
+
 ## Theme-less slots
 
 A date can be held before its theme is decided, as the one-off slot of September 2026 was. The entry uses:

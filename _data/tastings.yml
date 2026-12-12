@@ -1137,80 +1137,98 @@
   # Display override: the evening is fully booked (12 guests). The daily
   # status sync removes these lines once the tasting is past.
   force_fully_booked: true
-  slides: false
+  slides: true
   wines:
-    - name: "Wine 1"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
-    - name: "Wine 2"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
-    - name: "Wine 3"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
-    - name: "Wine 4"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
-    - name: "Wine 5"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
-    - name: "Wine 6"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
-    - name: "Wine 7"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
-    - name: "Wine 8"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
-    - name: "Wine 9"
-      producer: "Kept secret until Friday"
-      vintage:
-      appellation: "Blind tasting"
-      blend:
-      colour:
-      country:
-      region:
+    - name: "Triple Zéro"
+      producer: "Domaine de la Taille aux Loups"
+      vintage: "NV"
+      appellation: "Montlouis-sur-Loire AOC"
+      blend: "100% Chenin Blanc"
+      colour: "sparkling"
+      country: "France"
+      region: "Loire"
+      url: "https://jacky-blot.fr/"
+      image: "christmas-night-2026/bottle_taille-aux-loups.png"
+    - name: "Crémant du Jura Réserve"
+      producer: "Domaine des Marnes Blanches"
+      vintage: 2022
+      appellation: "Crémant du Jura AOC"
+      blend: "100% Chardonnay"
+      colour: "sparkling"
+      country: "France"
+      region: "Jura"
+      url: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
+      image: "christmas-night-2026/bottle_marnes-blanches.png"
+    - name: "Graippeaux"
+      producer: "Clos Durandière"
+      vintage: 2024
+      appellation: "Saumur AOC"
+      blend: "100% Chenin Blanc"
+      colour: "white"
+      country: "France"
+      region: "Loire"
+      url: "https://www.mareehaute.vin/en/products/les-graippeaux-2024-etienne-bodet"
+      image: "christmas-night-2026/bottle_bodet.png"
+    - name: "Bourgogne Chardonnay Vieilles Vignes"
+      producer: "Domaine Pierre Labet"
+      vintage: 2023
+      appellation: "Bourgogne AOC"
+      blend: "100% Chardonnay"
+      colour: "white"
+      country: "France"
+      region: "Burgundy"
+      url: "https://www.weibelweine.ch/en/winzer/pierre-labet"
+      image: "christmas-night-2026/bottle_labet.png"
+    - name: "Chassagne-Montrachet 1er Cru Les Vergers"
+      producer: "Domaine Michel Niellon"
+      vintage: 2020
+      appellation: "Chassagne-Montrachet 1er Cru AOC"
+      blend: "100% Chardonnay"
+      colour: "white"
+      country: "France"
+      region: "Burgundy"
+      url: "https://www.chassagne-montrachet.com/en/producteurs/domaine-michel-niellon-2/"
+      image: "christmas-night-2026/bottle_niellon.png"
+    - name: "Beaune 1er Cru Clos des Mouches"
+      producer: "Domaine Nicolas Rossignol"
+      vintage: 2017
+      appellation: "Beaune 1er Cru AOC"
+      blend: "100% Pinot Noir"
+      colour: "red"
+      country: "France"
+      region: "Burgundy"
+      url: "https://nicolas-rossignol.com/en/home-2/"
+      image: "christmas-night-2026/bottle_rossignol.png"
+    - name: "Pintia"
+      producer: "Bodegas y Viñedos Pintia"
+      vintage: 2021
+      appellation: "DO Toro"
+      blend: "100% Tinta de Toro"
+      colour: "red"
+      country: "Spain"
+      region: "Castilla y León"
+      url: "https://www.temposvegasicilia.com/es/vino/233/pintia"
+      image: "christmas-night-2026/bottle_pintia.png"
+    - name: "Poliphemo Riserva Vecchie Vigne"
+      producer: "Luigi Tecce"
+      vintage: 2016
+      appellation: "Taurasi Riserva DOCG"
+      blend: "100% Aglianico"
+      colour: "red"
+      country: "Italy"
+      region: "Campania"
+      url: "https://www.triplea.it/it/produttori-vino/luigi-tecce/luigi-tecce-69.html"
+      image: "christmas-night-2026/bottle_tecce.png"
+    - name: "Château de Fargues"
+      producer: "Château de Fargues"
+      vintage: 1998
+      appellation: "Sauternes AOC"
+      blend: "80% Sémillon, 20% Sauvignon Blanc"
+      colour: "white"
+      country: "France"
+      region: "Bordeaux"
+      url: "https://www.chateaudefargues.com/"
+      image: "christmas-night-2026/bottle_fargues.png"
 
 - slug: tbd-2027-01-08
   title: "Theme to be announced"
