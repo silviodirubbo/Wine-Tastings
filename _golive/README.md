@@ -39,8 +39,9 @@ close, one slide per entry:
 So the slide count of a wine is the length of its list (at least 2), and
 changing it is a data edit. An entry with an empty or missing file shows
 "Map to be supplied" with its tag (none does today). Today: 28 wine
-slides, 31 in all (cover, the evening, the wines, then Merry Christmas:
-all nine bottles on one slide, also built from the data file).
+slides, 32 in all (cover, the evening, the wines, then two closing
+slides: Merry Christmas, all nine bottles with producer and vintage, also
+built from the data file; then Thank you).
 
 ## Go live (one step)
 
