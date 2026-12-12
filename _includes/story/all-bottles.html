@@ -1,0 +1,47 @@
+{% comment %}
+  All bottles: every bottle of an evening on one light slide, in service
+  order, two rows (first row ceil(n/2)), each bottle at the same height on
+  a hairline, captioned with producer and vintage in DM Mono. A mono label
+  above the headline (<em> takes the green italic) and a place label below.
+  Content stays inside the Instagram safe zone: 250px top, 340px bottom.
+  Page front matter: dots_chapter, label, headline, place, bottles_data
+  (the key of a _data file with a wines list: producer, vintage, image).
+{% endcomment %}
+<style>
+  .story-bottles .story__inner { padding: 254px 64px 340px; }
+  .story-bottles .story-dots { margin-bottom: 0; }
+  .story-bottles__label { font-family: var(--font-mono); font-weight: 300; font-size: 27px; letter-spacing: .16em; text-transform: uppercase; color: #8A8480; margin: 56px 0 0; text-align: center; }
+  .story-bottles__head { font-family: var(--font-serif); font-weight: 300; font-size: 132px; line-height: 1; letter-spacing: -.015em; color: var(--ink); margin: 22px 0 0; text-align: center; }
+  .story-bottles__head em { font-style: italic; color: var(--green); }
+  .story-bottles__rows { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 44px; }
+  .story-bottles__row { display: flex; justify-content: center; }
+  .story-bottles__wine { flex: 0 0 190px; padding: 0 8px; text-align: center; }
+  .story-bottles__bottle { height: 300px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+  .story-bottles__bottle img { height: 100%; width: auto; display: block; }
+  .story-bottles__prod { font-family: var(--font-mono); font-weight: 300; font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mid); line-height: 1.4; margin: 14px 0 0; }
+  .story-bottles__vint { font-family: var(--font-mono); font-weight: 300; font-size: 18px; letter-spacing: .14em; color: #8A8480; margin: 4px 0 0; }
+  .story-bottles__place { font-family: var(--font-mono); font-weight: 300; font-size: 27px; letter-spacing: .16em; text-transform: uppercase; color: #8A8480; margin: 0; text-align: center; }
+</style>
+{% assign bwines = site.data[page.bottles_data].wines %}
+{% assign first_n = bwines.size | plus: 1 | divided_by: 2 %}
+<div class="story story--offwhite story-bottles">
+  <div class="story__inner">
+    {% include story/dots.html %}
+    {% if page.label %}<p class="story-bottles__label">{{ page.label }}</p>{% endif %}
+    <h1 class="story-bottles__head">{{ page.headline }}</h1>
+    <div class="story-bottles__rows">
+{% for row in (1..2) %}{% if row == 1 %}{% assign off = 0 %}{% assign lim = first_n %}{% else %}{% assign off = first_n %}{% assign lim = bwines.size | minus: first_n %}{% endif %}
+      <div class="story-bottles__row">
+{% for w in bwines limit: lim offset: off %}
+        <div class="story-bottles__wine">
+          <div class="story-bottles__bottle"><img src="{{ '/assets/tastings/' | append: w.image | relative_url }}" alt="{{ w.name }}, {{ w.producer }}, {{ w.vintage }}"></div>
+          <p class="story-bottles__prod">{{ w.producer }}</p>
+          <p class="story-bottles__vint">{{ w.vintage }}</p>
+        </div>
+{% endfor %}
+      </div>
+{% endfor %}
+    </div>
+    {% if page.place %}<p class="story-bottles__place">{{ page.place }}</p>{% endif %}
+  </div>
+</div>

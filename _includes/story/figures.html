@@ -1,0 +1,26 @@
+{% comment %}
+  Figures: a few large numbers stacked on a light ground, each with a
+  DM Mono label under it, hairline rules between them. A mono label on
+  top. Content stays inside the Instagram safe zone: 250px top, 340px
+  bottom. Page front matter: dots_chapter, label, figures (list of
+  value and label).
+{% endcomment %}
+<style>
+  .story-figures .story__inner { padding: 254px 104px 340px; }
+  .story-figures__body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+  .story-figures__label { font-family: var(--font-mono); font-weight: 300; font-size: 27px; letter-spacing: .16em; text-transform: uppercase; color: #8A8480; margin: 0 0 56px; text-align: center; }
+  .story-figures__list { list-style: none; margin: 0; padding: 0; }
+  .story-figures__list li { text-align: center; padding: 44px 0 46px; border-top: 1px solid var(--rule); }
+  .story-figures__list li:last-child { border-bottom: 1px solid var(--rule); }
+  .story-figures__n { display: block; font-family: var(--font-serif); font-weight: 300; font-size: 200px; line-height: 1; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums; }
+  .story-figures__what { display: block; margin-top: 18px; font-family: var(--font-mono); font-weight: 300; font-size: 27px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-mid); }
+</style>
+<div class="story story--offwhite story-figures">
+  <div class="story__inner">
+    {% include story/dots.html %}
+    <div class="story-figures__body">
+      {% if page.label %}<p class="story-figures__label">{{ page.label }}</p>{% endif %}
+      <ul class="story-figures__list">{% for f in page.figures %}<li><span class="story-figures__n">{{ f.value }}</span><span class="story-figures__what">{{ f.label }}</span></li>{% endfor %}</ul>
+    </div>
+  </div>
+</div>

@@ -45,6 +45,12 @@
     {% include story/painting-cover.html %}
   {% elsif page.story_type == "statement" %}
     {% include story/statement.html %}
+  {% elsif page.story_type == "all-bottles" %}
+    {% include story/all-bottles.html %}
+  {% elsif page.story_type == "thank-you" %}
+    {% include story/thank-you.html %}
+  {% elsif page.story_type == "figures" %}
+    {% include story/figures.html %}
   {% endif %}
 </body>
 </html>
