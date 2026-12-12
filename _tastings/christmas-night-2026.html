@@ -6,8 +6,9 @@ title: "Christmas Night 2026"
 # them is built from _data/christmas_night_2026.yml, one slide per entry
 # of the wine's maps list: the country map with "Wine N" and the
 # presenters, then every closer map next to the same full card. Changing
-# a wine's slide count is a data edit only. The last slide, Merry
-# Christmas, shows all nine bottles together, also from the data file. Sources and the fields left out
+# a wine's slide count is a data edit only. Two closing slides
+# follow: Merry Christmas, all nine bottles together (also from the data
+# file), then Thank you. Sources and the fields left out
 # are in _golive/DOSSIER.md; going live is in _golive/README.md.
 ---
 <style>
@@ -146,39 +147,33 @@ title: "Christmas Night 2026"
   letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light);
 }
 
-/* ── MERRY CHRISTMAS (last slide) ───────────────────── */
-/* The reveal: all nine bottles on one slide, as in the Rhône chapter's
-   all-bottles post. Two shelves, four bottles then five, each on a
-   hairline, with number and presenter, producer, name and vintage. */
+/* ── MERRY CHRISTMAS (closing slide 1) ──────────────── */
+/* The reveal: all nine bottles on one slide, in service order. Two
+   shelves, four bottles then five, each on a hairline, captioned with
+   producer and vintage only. Labels in DM Mono, headline in Cormorant. */
 .slide-xmas {
   background: var(--warm-white); color: var(--ink); flex-direction: column;
-  padding: 50px 72px 0;
+  align-items: center; padding: 40px 72px 0; position: relative;
 }
-.xm-head { display: flex; align-items: baseline; justify-content: space-between; padding-right: 196px; }
-.xm-title { font-size: 56px; font-weight: 300; line-height: 1; letter-spacing: -.01em; }
+.xm-label {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 13px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light);
+}
+.xm-title { font-size: 64px; font-weight: 300; line-height: 1; letter-spacing: -.01em; margin-top: 12px; }
 .xm-title em { font-style: italic; color: var(--green); }
-.xm-meta {
-  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 12px;
-  letter-spacing: .16em; text-transform: uppercase; color: #8A8480;
-}
+.xm-place { position: absolute; left: 72px; bottom: 32px; }
 .xm-shelf { display: flex; justify-content: center; margin-top: 22px; }
-.xm-shelf + .xm-shelf { margin-top: 16px; }
-.xm-wine { flex: 0 0 227px; padding: 0 10px; text-align: center; }
-.xm-bottle { height: 132px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+.xm-shelf + .xm-shelf { margin-top: 14px; }
+.xm-wine { flex: 0 0 216px; padding: 0 12px; text-align: center; }
+.xm-bottle { height: 168px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
 .xm-bottle img { height: 100%; width: auto; display: block; }
-.xm-who { margin-top: 9px; font-size: 16px; font-style: italic; font-weight: 400; color: var(--green); line-height: 1.15; }
-.xm-who .xm-n {
-  font-family: 'DM Mono', monospace; font-style: normal; font-weight: 300; font-size: 11px;
-  letter-spacing: .14em; color: #8A8480; margin-right: 8px;
-}
 .xm-prod {
-  margin-top: 6px; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 10px;
-  letter-spacing: .12em; text-transform: uppercase; color: #8A8480; line-height: 1.35;
+  margin-top: 9px; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 12px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-mid); line-height: 1.4;
 }
-.xm-name { margin-top: 3px; font-size: 18px; font-weight: 400; line-height: 1.1; color: var(--ink); font-variant-numeric: lining-nums; }
 .xm-vint {
-  margin-top: 4px; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 11px;
-  letter-spacing: .14em; color: var(--ink-mid);
+  margin-top: 3px; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 12px;
+  letter-spacing: .14em; color: var(--ink-light);
 }
 </style>
 
@@ -312,23 +307,20 @@ title: "Christmas Night 2026"
 {% endfor %}
 
 <!-- ─────────────────────────────────────────────────────────
-     LAST SLIDE · MERRY CHRISTMAS: every bottle of the night, built from
-     _data/christmas_night_2026.yml (bottle image, number, presenters,
-     producer, name, vintage). Four on the first shelf, five on the second.
+     CLOSING SLIDE 1 · MERRY CHRISTMAS: every bottle of the night, in
+     service order, built from _data/christmas_night_2026.yml (bottle
+     image, producer, vintage). Four on the first shelf, five on the second.
      ───────────────────────────────────────────────────────── -->
 <div class="slide slide-xmas">
-  <div class="xm-head">
-    <div class="xm-title">Merry <em>Christmas</em></div>
-    <div class="xm-meta">Christmas Night 2026 · 12 guests · 9 wines</div>
-  </div>
+  <div class="xm-label">Christmas Night 2026</div>
+  <div class="xm-title">Merry <em>Christmas</em></div>
+  <div class="xm-label xm-place">Geneva</div>
 {% for shelf in (1..2) %}{% if shelf == 1 %}{% assign xm_off = 0 %}{% assign xm_lim = 4 %}{% else %}{% assign xm_off = 4 %}{% assign xm_lim = 5 %}{% endif %}
   <div class="xm-shelf">
 {% for w in cn_wines limit: xm_lim offset: xm_off %}{% assign n = forloop.index | plus: xm_off %}
     <div class="xm-wine">
-      <div class="xm-bottle">{% if w.image %}<img src="{{ site.baseurl }}/assets/tastings/{{ w.image }}" alt="Bottle of wine {{ n }}" width="250" height="750" loading="lazy">{% endif %}</div>
-      <div class="xm-who"><span class="xm-n">{% if n < 10 %}0{% endif %}{{ n }}</span>{{ w.presenters }}</div>
+      <div class="xm-bottle">{% if w.image %}<img src="{{ site.baseurl }}/assets/tastings/{{ w.image }}" alt="{{ w.name }}, {{ w.producer }}, {{ w.vintage }}" width="250" height="750" loading="lazy">{% endif %}</div>
       <div class="xm-prod">{{ w.producer }}</div>
-      <div class="xm-name">{{ w.name }}</div>
       <div class="xm-vint">{{ w.vintage }}</div>
     </div>
 {% endfor %}
