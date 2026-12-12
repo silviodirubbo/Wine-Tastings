@@ -17,6 +17,9 @@
   data value).
   story_bg: loire is the Loire chapter's colour (#5B6670), used in place
   of green for that chapter's green/light alternation.
+  compact (optional, true): a tighter wine list for a long lineup (eight
+  wines or more): smaller bottle glyph, gaps and type. Off by default, so
+  the other recaps render as before.
   If the tasting has no chapter (site.chapters where: "slug" finds
   none), the eyebrow drops the number and chapter label for a plain
   "ONE-OFF" tag instead, same rule as tasting-reveal.html.
@@ -24,7 +27,15 @@
 {% assign tasting = site.data.tastings | where: "slug", page.tasting_slug | first %}
 {% assign chapter = nil %}
 {% if tasting.chapter %}{% assign chapter = site.chapters | where: "slug", tasting.chapter | first %}{% endif %}
-<div class="story story--{{ page.story_bg }}">
+{% if page.compact %}<style>
+  .story--compact .story-italic { font-size: 36px; }
+  .story--compact .story-winelist { gap: 22px; }
+  .story--compact .story-wine { gap: 26px; }
+  .story--compact .story-bottle { width: 34px; height: 96px; }
+  .story--compact .story-wine__name { font-size: 36px; }
+  .story--compact .story-wine__meta { font-size: 19px; }
+</style>{% endif %}
+<div class="story story--{{ page.story_bg }}{% if page.compact %} story--compact{% endif %}">
   {% if page.texture_image %}
     <div class="story-texture" style="background-image: url('{{ page.texture_image | relative_url }}'); opacity: {{ page.texture_opacity | default: 0.16 }};" aria-hidden="true"></div>
   {% endif %}
